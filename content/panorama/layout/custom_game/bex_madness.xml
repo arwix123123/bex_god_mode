@@ -1,0 +1,10 @@
+<root>
+	<styles>
+		<include src="file://{resources}/styles/custom_game/bex_madness.css" />
+	</styles>
+	<scripts>
+		<include src="file://{resources}/scripts/custom_game/bex_madness.js" />
+	</scripts>
+	<Panel id="BexMadnessRoot" class="BexMadnessRoot" hittest="false">
+	</Panel>
+</root>

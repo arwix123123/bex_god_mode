@@ -1,0 +1,36 @@
+.BexMadnessRoot {
+	width: 100%;
+	height: 100%;
+}
+
+.BexMadBar {
+	width: 90px;
+	height: 8px;
+	background-color: #000000cc;
+	border: 1px solid #1a0f2e;
+	border-radius: 3px;
+	visibility: collapse;
+}
+
+.BexMadBar.Show {
+	visibility: visible;
+}
+
+.BexMadFill {
+	height: 100%;
+	width: 0%;
+	background-color: gradient(linear, 0% 0%, 100% 0%, from(#6a2cc8), to(#d04cff));
+}
+
+.BexMadBar.Hot .BexMadFill {
+	background-color: #ff4a6b;
+}
+
+.BexMadBar.Berserk {
+	border: 1px solid #ff2a2a;
+	box-shadow: 0px 0px 6px #ff2a2a;
+}
+
+.BexMadBar.Clarity .BexMadFill {
+	background-color: #5ad8ff;
+}

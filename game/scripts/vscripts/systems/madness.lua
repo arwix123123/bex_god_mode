@@ -239,11 +239,7 @@ end
 -- === Фильтр приказов ===
 -- Во время срыва игрок не управляет героем, кроме Амулета ясности.
 -- Интегратор вызывает это из своего SetExecuteOrderFilter (либо модуль ставит свой, см. Init).
-local BLOCKED_ORDERS = {}
-local function Block(name)
-	if _G[name] ~= nil then BLOCKED_ORDERS[_G[name]] = true end
-end
-for _, n in ipairs({
+local BLOCKED_ORDER_NAMES = {
 	"DOTA_UNIT_ORDER_MOVE_TO_POSITION", "DOTA_UNIT_ORDER_MOVE_TO_TARGET",
 	"DOTA_UNIT_ORDER_ATTACK_MOVE", "DOTA_UNIT_ORDER_ATTACK_TARGET",
 	"DOTA_UNIT_ORDER_CAST_POSITION", "DOTA_UNIT_ORDER_CAST_TARGET",
@@ -252,14 +248,12 @@ for _, n in ipairs({
 	"DOTA_UNIT_ORDER_STOP", "DOTA_UNIT_ORDER_PICKUP_ITEM", "DOTA_UNIT_ORDER_PICKUP_RUNE",
 	"DOTA_UNIT_ORDER_DROP_ITEM", "DOTA_UNIT_ORDER_CAST_TOGGLE_AUTO",
 	"DOTA_UNIT_ORDER_PATROL", "DOTA_UNIT_ORDER_CAST_RUNE",
-}) do
-	-- BLOCKED_ORDERS заполняется лениво: константы Доты доступны только в рантайме
-	BLOCKED_ORDERS[n] = true
-end
+}
 
 local function IsBlockedOrder(orderType)
-	for name in pairs(BLOCKED_ORDERS) do
-		if type(name) == "string" and _G[name] == orderType then return true end
+	for _, name in ipairs(BLOCKED_ORDER_NAMES) do
+		-- [проверить] не все константы есть в каждой версии Доты; отсутствующие пропускаем
+		if _G[name] ~= nil and _G[name] == orderType then return true end
 	end
 	return false
 end

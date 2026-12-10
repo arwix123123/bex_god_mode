@@ -1,0 +1,38 @@
+"DOTAAbilities"
+{
+	// === Амулет ясности (модуль A: Безумие) ===
+	// Дальность и перезарядка в Lua берутся из BEX_CONFIG (amulet_range, amulet_cd);
+	// значения ниже — только для интерфейса/магазина, держать в синхроне с конфигом.
+	"item_bex_gm_amulet_of_clarity"
+	{
+		"ID"						"9501"
+		"BaseClass"					"item_lua"
+		"ScriptFile"				"items/item_bex_gm_amulet_of_clarity"
+		"AbilityTextureName"		"item_lotus_orb"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
+		"AbilityUnitTargetTeam"		"DOTA_UNIT_TARGET_TEAM_FRIENDLY"
+		"AbilityUnitTargetType"		"DOTA_UNIT_TARGET_HERO"
+		"SpellImmunityType"			"SPELL_IMMUNITY_ALLIES_YES"
+		"AbilityCastRange"			"600"
+		"AbilityCooldown"			"60"
+		"AbilityManaCost"			"0"
+		"ItemCost"					"1500"
+		"ItemQuality"				"rare"
+		"ItemShopTags"				"consumable;support;defense"
+		"ItemAliases"				"amulet of clarity;amulet;clarity;amulet_of_clarity;амулет ясности"
+		"ItemSellable"				"1"
+		"ItemKillable"				"0"
+		"ItemDroppable"				"1"
+		"ItemPurchasable"			"1"
+		"ItemShareability"			"ITEM_NOT_SHAREABLE"
+		"ItemStackable"				"0"
+		"ItemDisassembleRule"		"DOTA_ITEM_DISASSEMBLE_NEVER"
+		"AbilityValues"
+		{
+			"cast_range"			"600"
+			"immune_duration"		"5"
+			"passive_reduction"		"15"
+		}
+	}
+}

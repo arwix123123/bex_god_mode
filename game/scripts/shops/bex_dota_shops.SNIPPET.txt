@@ -1,0 +1,9 @@
+// НЕ загружается движком (имя .SNIPPET). Фрагмент для scripts/shops/bex_dota_shops.txt
+// (карта bex_dota). [проверить] Файл магазина кастомки заменяет магазин целиком:
+// нужна полная копия dota_shops.txt из pak01 с этой строкой в блоке "consumables"
+// (либо "support"), иначе пропадут ванильные предметы.
+//
+//	"consumables"
+//	{
+//		"item"	"item_bex_gm_amulet_of_clarity"
+//	}
