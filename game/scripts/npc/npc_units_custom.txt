@@ -1,0 +1,46 @@
+// Юниты режима. Статы ужаса перезаписываются из BEX_CONFIG в BexArmy:SpawnHorror (здесь только значения по умолчанию).
+"DOTAUnits"
+{
+	"npc_bex_gm_horror"
+	{
+		"BaseClass"				"npc_dota_creature"
+		"Level"					"1"
+		// [проверить] В справке нет пути к модели ужаса (файл героя содержит только models/heroes/bex/bex_base.vmdl
+		// и папки particles/units/heroes/hero_bex, models/heroes/bex). ЗАГЛУШКА — стандартная модель Доты.
+		"Model"					"models/creeps/neutral_creeps/n_creep_ghost_b/n_creep_ghost_b.vmdl"
+		"ModelScale"			"0.9"
+		"ProjectileModel"		""
+		"SoundSet"				"Creep_Good_Melee"
+		"IsSummoned"			"0"
+		"ConsideredHero"		"0"
+		"CanBeDominated"		"0"
+		"HasInventory"			"0"
+
+		"ArmorPhysical"			"1"
+		"MagicalResistance"		"0"
+		"AttackCapabilities"	"DOTA_UNIT_CAP_MELEE_ATTACK"
+		"AttackDamageMin"		"25"
+		"AttackDamageMax"		"25"
+		"AttackRate"			"1.2"
+		"AttackAnimationPoint"	"0.4"
+		"AttackAcquisitionRange"	"600"
+		"AttackRange"			"100"
+		"BountyXP"				"0"
+		"BountyGoldMin"			"0"
+		"BountyGoldMax"			"0"
+
+		"BoundsHullName"		"DOTA_HULL_SIZE_SMALL"
+		"RingRadius"			"40"
+		"HealthBarOffset"		"140"
+		"MovementCapabilities"	"DOTA_UNIT_CAP_MOVE_GROUND"
+		"MovementSpeed"			"325"
+		"MovementTurnRate"		"0.6"
+		"StatusHealth"			"350"
+		"StatusHealthRegen"		"0"
+		"StatusMana"			"0"
+		"StatusManaRegen"		"0"
+		"VisionDaytimeRange"	"1000"
+		"VisionNighttimeRange"	"1000"
+		"UnitRelationshipClass"	"DOTA_NPC_UNIT_RELATIONSHIP_TYPE_DEFAULT"
+	}
+}

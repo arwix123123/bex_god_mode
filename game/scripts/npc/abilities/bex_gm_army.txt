@@ -1,0 +1,18 @@
+// Способности модуля D (армия). Подключается интегратором через #base.
+// Числа (КД) берутся из BEX_CONFIG.rally_cd в Lua (GetCooldown), здесь только заглушка.
+"DOTAAbilities"
+{
+	"bex_gm_rally"
+	{
+		"BaseClass"				"ability_lua"
+		"ScriptFile"			"abilities/bex_gm_rally"
+		"AbilityTextureName"	"bex_cosmic_horrors"	// [проверить] иконка-заглушка; заменить на свою
+		"AbilityBehavior"		"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING"
+		"AbilityCastRange"		"99999"
+		"AbilityCastPoint"		"0.0"
+		"AbilityManaCost"		"0"
+		"AbilityCooldown"		"20"	// игнорируется: GetCooldown берёт BEX_CONFIG.rally_cd
+		"MaxLevel"				"1"
+		"AbilitySound"			"Hero_Warlock.ShadowWordCastGood"	// [проверить] заглушка
+	}
+}

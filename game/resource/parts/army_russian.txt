@@ -1,0 +1,4 @@
+"npc_bex_gm_horror" "Космический ужас"
+"DOTA_Tooltip_ability_bex_gm_rally" "Сбор"
+"DOTA_Tooltip_ability_bex_gm_rally_Description" "Армия Космических ужасов идёт в указанную точку и сражается там."
+"DOTA_Tooltip_ability_bex_gm_rally_Lore" "Зов, которому подчиняются все ужасы."
