@@ -5,7 +5,9 @@
 
 ## Как генерировать
 
-1. Приложите к запросу 2–3 родные иконки Bex как образец стиля: например, Cosmic Horrors, Eldritch Grasp, Howling Mass. Их можно взять в вики Dota 2 или со скриншота из игры.
+1. Приложите к запросу 2–3 родные иконки Bex как образец стиля, например Cosmic Horrors, Eldritch Grasp, Howling Mass.
+   Все 8 родных иконок, извлечённые из pak01, лежат в `art/reference_bex_icons/`; там же сводный лист `_all_bex_icons.png`.
+   Извлекал их `content/dev/vtex2png.py` (иконки Panorama хранятся в DXT5 YCoCg, нужен флаг `--ycocg`).
 2. Вставьте общий блок стиля, а за ним промпт конкретной способности.
 3. Генерируйте квадрат. Подойдёт любой размер от 256×256, уменьшу я сам.
 
@@ -15,8 +17,8 @@
 Dota 2 ability icon, square, matching the style of the attached Bex & Bogg icons:
 hand-painted digital painting, Valve Dota 2 spell icon look, strong silhouette readable at 64 px,
 single clear focal subject, dramatic rim lighting, painterly brush strokes, no outlines.
-Palette: deep violet and near-black cosmic background, toxic lime-green and teal flesh,
-crimson-red maws and eyes, small accents of magenta glow.
+Palette: soft violet-purple background with faint particles, teal-cyan scaly flesh,
+acid lime-green glowing highlights and energy, pale bone-colored teeth, magenta-crimson inner maws.
 No text, no letters, no frame, no border, no UI elements, no watermark. Full-bleed artwork to the edges.
 ```
 
