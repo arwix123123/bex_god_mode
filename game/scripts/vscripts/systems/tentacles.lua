@@ -17,7 +17,7 @@ local function Now() return GameRules:GetGameTime() end
 
 local function IsBackdoor(b)
 	if BexArmy and BexArmy.IsBackdoorProtected then return BexArmy.IsBackdoorProtected(b) end
-	return b:HasModifier("modifier_backdoor_protection") or b:HasModifier("modifier_backdoor_protection_active")
+	return b:HasModifier("modifier_backdoor_protection_active") -- см. BexArmy.IsBackdoorProtected
 end
 
 -- Тип здания по имени. Возвращает idx (1..5), isTower или nil.
@@ -70,7 +70,7 @@ end
 local function HeroEligible(h, now, lock)
 	if not h or not IsValidEntity(h) or not h:IsAlive() then return false end
 	if not h:IsHero() or h:IsIllusion() or h:IsClone() or h:IsTempestDouble() then return false end
-	if h:IsMagicImmune() then return false end
+	if BexUtil.IsSpellImmune(h) then return false end
 	if (lock[h:entindex()] or 0) > now then return false end
 	return true
 end

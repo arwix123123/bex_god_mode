@@ -49,7 +49,7 @@ end
 function BexMadness:IsImmune(target)
 	if not self:IsTarget(target) then return true end
 	if not target:IsAlive() then return true end
-	if target:IsMagicImmune() then return true end -- [проверить] BKB даёт IsMagicImmune() == true
+	if BexUtil.IsSpellImmune(target) then return true end -- BKB: IsDebuffImmune, не IsMagicImmune
 	if target:HasModifier("modifier_bex_gm_clarity") then return true end
 	if target:HasModifier("modifier_bex_gm_berserk") or target:HasModifier("modifier_bex_gm_daze") then return true end
 	return false
@@ -300,9 +300,7 @@ end
 
 -- === Тест-команда ===
 local function GetCommandHero()
-	local player = Convars:GetCommandClient()
-	if not player then player = PlayerResource:GetPlayer(0) end
-	return player and player:GetAssignedHero() or nil
+	return BexUtil.GetCommandHero()
 end
 
 function BexMadness:RegisterCommands()

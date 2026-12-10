@@ -17,7 +17,8 @@ end
 function modifier_bex_gm_howling_mass:DeclareFunctions()
 	return {
 		MODIFIER_PROPERTY_MOVESPEED_BASE_OVERRIDE,
-		MODIFIER_PROPERTY_SLOW_RESISTANCE, -- [проверить] имя свойства; запасной вариант — _STACKING
+		-- MODIFIER_PROPERTY_SLOW_RESISTANCE в текущей Доте нет (проверено 10.12.2026): есть _STACKING и _UNIQUE.
+		MODIFIER_PROPERTY_SLOW_RESISTANCE_UNIQUE,
 		MODIFIER_PROPERTY_TOTAL_CONSTANT_BLOCK,
 	}
 end
@@ -81,7 +82,7 @@ function modifier_bex_gm_howling_mass:GetModifierMoveSpeedOverride()
 	return self.max_velocity
 end
 
-function modifier_bex_gm_howling_mass:GetModifierSlowResistance()
+function modifier_bex_gm_howling_mass:GetModifierSlowResistance_Unique()
 	return self.slow_res
 end
 

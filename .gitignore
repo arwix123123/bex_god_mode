@@ -1,3 +1,19 @@
 *.zip
 .DS_Store
 Thumbs.db
+
+# Скомпилированное Workshop Tools (собирается из content/)
+*_c
+game/panorama/
+game/tools_asset_info.bin
+game/tools_thumbnail_cache.sqlite3*
+# docs/ подключены в папку аддона ссылкой game/docs
+game/docs
+# Файлы шаблона Workshop Tools (не наши)
+game/resource/flash3/
+game/materials/particle/basic_*
+game/particles/basic_*/
+content/maps/template_map.vmap
+content/materials/example/
+content/materials/particle/basic_*
+content/particles/basic_*/

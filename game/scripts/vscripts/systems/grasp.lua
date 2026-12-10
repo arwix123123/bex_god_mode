@@ -34,8 +34,7 @@ end
 function BexGrasp:Init()
 	-- Тест-команда: хватка вокруг моего героя.
 	Convars:RegisterCommand("bex_grasp", function()
-		local player = Convars:GetCommandClient()
-		local hero = player and player:GetAssignedHero()
+		local hero = BexUtil.GetCommandHero()
 		if hero then BexGrasp:Cast(hero, hero, {radius = 700}) end
 	end, "Тест: хватка вокруг моего героя", FCVAR_CHEAT)
 end

@@ -1,5 +1,6 @@
 -- Срыв: герой сам бьёт ближайшего союзного героя, урон по своим x berserk_dmg_mult,
 -- способности запрещены (Silence), предметы и приказы — через BexMadness:OrderFilter.
+if not BEX_CONFIG then require("bex_config") end -- функции ниже работают и на клиенте
 modifier_bex_gm_berserk = class({})
 
 function modifier_bex_gm_berserk:IsHidden() return false end
@@ -58,9 +59,9 @@ function modifier_bex_gm_berserk:OnIntervalThink()
 	parent:FaceTowards(target:GetAbsOrigin())
 	local now = GameRules:GetGameTime()
 	if now >= self.nextAttack then
-		self.nextAttack = now + parent:GetSecondsPerAttack()
-		-- [проверить] PerformAttack по союзному герою: обычные атаки по союзникам
-		-- заблокированы, скриптовая атака должна проходить. Если нет — заменить на ApplyDamage.
+		self.nextAttack = now + parent:GetSecondsPerAttack(false) -- аргумент обязателен (иначе ошибка скрипта)
+		-- Проверено 10.12.2026: скриптовая PerformAttack по союзному герою урон наносит
+		-- (мили, дальний без снаряда и со снарядом).
 		-- (target, useCastAttackOrb, processProcs, skipCooldown, ignoreInvis, useProjectile, fakeAttack, neverMiss)
 		parent:StartGesture(ACT_DOTA_ATTACK)
 		parent:PerformAttack(target, true, true, true, false, true, false, false)

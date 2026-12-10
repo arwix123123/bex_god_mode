@@ -19,16 +19,16 @@ local function IsAlive(u)
 end
 
 local function GameMinutes()
-	-- [проверить] GetDOTATime(includePreGame, includeNegativeTime)
+	-- GetDOTATime(includePreGame, includeNegativeTime): в пре-гейме (false, false) = 0 (проверено)
 	return math.max(0, GameRules:GetDOTATime(false, false)) / 60
 end
 
 -- === Бэкдор-защита ===
--- [проверить] имена модификаторов бэкдор-защиты в Доте (modifier_backdoor_protection*).
+-- Проверено в игре 10.12.2026: modifier_backdoor_protection и _in_base висят на T2+/бараках/троне
+-- ПОСТОЯННО (это «у здания есть бэкдор-защита»), а modifier_backdoor_protection_active — только пока
+-- рядом нет вражеских крипов, т. е. защита действует прямо сейчас. Нам нужен только _active.
 local BACKDOOR_MODS = {
-	"modifier_backdoor_protection",
 	"modifier_backdoor_protection_active",
-	"modifier_backdoor_protection_in_base",
 }
 function BexArmy.IsBackdoorProtected(building)
 	if not building or not IsValidEntity(building) then return false end
@@ -119,7 +119,7 @@ function BexArmy:OnKill(killed, killer)
 	if killed._bexHorrorSpawned or killed._bexHorror then return end
 	if killed:GetTeamNumber() == BEX_CONFIG.bex_team then return end
 	if killed:IsBuilding() or killed:IsIllusion() or killed:IsTempestDouble() or killed:IsClone() then return end
-	if killed:IsCourier() or killed:IsOther() then return end -- [проверить] IsOther для вардов/прочей мелочи
+	if killed:IsCourier() or killed:IsOther() then return end -- IsOther есть; на вардах ещё не проверяли
 	if killed.IsReincarnating and killed:IsReincarnating() then return end
 	killed._bexHorrorSpawned = true
 	local owner = BexUtil.GetBex()
@@ -189,13 +189,13 @@ function BexArmy:FindLanePoint(unit)
 	local blds = FindUnitsInRadius(team, origin, nil, FIND_UNITS_EVERYWHERE, DOTA_UNIT_TARGET_TEAM_ENEMY,
 		DOTA_UNIT_TARGET_BUILDING, flags, FIND_CLOSEST, false)
 	if blds[1] then return blds[1]:GetAbsOrigin() end
-	local fort = Entities:FindByName(nil, "dota_goodguys_fort") -- [проверить] имя трона на карте
+	local fort = Entities:FindByName(nil, "dota_goodguys_fort") -- имя проверено на карте dota
 	if fort then return fort:GetAbsOrigin() end
 	return nil
 end
 
 function BexArmy:UpdateUnit(unit, now)
-	if unit:IsStunned() or unit:IsHexed() or unit:IsCommandRestricted() then return end -- [проверить] IsCommandRestricted
+	if unit:IsStunned() or unit:IsHexed() or unit:IsCommandRestricted() then return end -- метод есть (проверено)
 	if unit:GetAttackTarget() then return end -- уже дерётся, не сбиваем замах
 
 	local rally = unit._bexRally
@@ -261,10 +261,7 @@ function BexArmy:Init()
 	Convars:RegisterCommand("bex_army", function(_, n)
 		local count = tonumber(n) or 5
 		local anchor = BexUtil.GetBex()
-		if not anchor then
-			local pl = Convars:GetCommandClient()
-			anchor = pl and pl:GetAssignedHero() or nil
-		end
+		if not anchor then anchor = BexUtil.GetCommandHero() end
 		if not anchor then BexUtil.Log("bex_army: нет Бекс/героя") return end
 		local origin = anchor:GetAbsOrigin()
 		local made = 0
@@ -282,8 +279,7 @@ function BexArmy:Init()
 	}
 	BexArmy._testBots = BexArmy._testBots or {}
 	Convars:RegisterCommand("bex_test", function()
-		local pl = Convars:GetCommandClient()
-		local anchor = pl and pl:GetAssignedHero() or BexUtil.GetBex()
+		local anchor = BexUtil.GetCommandHero() or BexUtil.GetBex()
 		if not anchor then BexUtil.Log("bex_test: нет героя") return end
 		for _, b in ipairs(BexArmy._testBots) do
 			if IsValidEntity(b) then b:Destroy() end -- [проверить] Destroy vs RemoveSelf для героев
@@ -293,13 +289,15 @@ function BexArmy:Init()
 		for i, name in ipairs(TEST_HEROES) do
 			local ang = (i / #TEST_HEROES) * 2 * math.pi
 			local pos = origin + Vector(math.cos(ang), math.sin(ang), 0) * 400
-			-- [проверить] CreateUnitByName для героя без игрока: IsRealHero может быть false; это просто бот-манекен.
-			local h = CreateUnitByName(name, pos, true, nil, nil, BEX_CONFIG.heroes_team)
-			if h then
-				h._bexTestBot = true
-				table.insert(BexArmy._testBots, h)
-			end
+			-- Героя без прекеша движок создаёт без моделей и частиц атаки (проверено 10.12.2026).
+			PrecacheUnitByNameAsync(name, function()
+				local h = CreateUnitByName(name, pos, true, nil, nil, BEX_CONFIG.heroes_team)
+				if h then
+					h._bexTestBot = true
+					table.insert(BexArmy._testBots, h)
+					BexUtil.Log("Тестовый герой:", name, "IsRealHero:", tostring(h:IsRealHero()))
+				end
+			end)
 		end
-		BexUtil.Log("Тестовых героев Radiant:", #BexArmy._testBots)
 	end, "bex_test — 5 вражеских героев-ботов Radiant рядом с моим героем (повтор — пересоздаёт)", 0)
 end

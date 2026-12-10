@@ -149,6 +149,14 @@ function BexGameMode:RegisterCommands()
 		BexUtil.Log(ok and "Конфиг перечитан" or ("Ошибка конфига: " .. tostring(err)))
 	end, "Перечитать bex_config.lua без перезапуска", 0)
 
+	-- Отладка: выполнить scripts/vscripts/dev_snippet.lua (перечитывается при каждом вызове).
+	-- Консоль ломает кавычки в аргументах, поэтому код — в файле, а не в команде.
+	Convars:RegisterCommand("bex_luafile", function()
+		package.loaded["dev_snippet"] = nil
+		local ok, err = pcall(require, "dev_snippet")
+		if not ok then BexUtil.Log("dev_snippet ошибка:", tostring(err)) end
+	end, "Выполнить dev_snippet.lua", 0)
+
 	Convars:RegisterCommand("bex_status", function()
 		BexUtil.Log("Жизни:", BexLives.lives, "Смертей:", BexLives.deaths,
 			"N:", BexScale.N, "S:", BexScale.S, "P:", BexScale:GetP())

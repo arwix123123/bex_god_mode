@@ -1,6 +1,7 @@
 -- Модификатор ужаса армии: урон по зданиям (horror_bld_dmg), 0 под бэкдор-защитой,
 -- опционально безумие от удара.
 
+if not BEX_CONFIG then require("bex_config") end -- функции ниже работают и на клиенте
 modifier_bex_gm_horror = class({})
 
 function modifier_bex_gm_horror:IsHidden() return true end

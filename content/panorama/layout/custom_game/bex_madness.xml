@@ -5,6 +5,6 @@
 	<scripts>
 		<include src="file://{resources}/scripts/custom_game/bex_madness.js" />
 	</scripts>
-	<Panel id="BexMadnessRoot" class="BexMadnessRoot" hittest="false">
+	<Panel class="BexMadnessRoot" hittest="false">
 	</Panel>
 </root>

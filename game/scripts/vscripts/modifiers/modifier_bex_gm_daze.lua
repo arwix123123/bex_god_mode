@@ -1,4 +1,5 @@
 -- Оцепенение: вместо срыва, если союзников в радиусе нет. Замедление daze_slow %.
+if not BEX_CONFIG then require("bex_config") end -- функции ниже работают и на клиенте
 modifier_bex_gm_daze = class({})
 
 function modifier_bex_gm_daze:IsHidden() return false end

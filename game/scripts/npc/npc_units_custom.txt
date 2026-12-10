@@ -5,12 +5,12 @@
 	{
 		"BaseClass"				"npc_dota_creature"
 		"Level"					"1"
-		// [проверить] В справке нет пути к модели ужаса (файл героя содержит только models/heroes/bex/bex_base.vmdl
-		// и папки particles/units/heroes/hero_bex, models/heroes/bex). ЗАГЛУШКА — стандартная модель Доты.
-		"Model"					"models/creeps/neutral_creeps/n_creep_ghost_b/n_creep_ghost_b.vmdl"
-		"ModelScale"			"0.9"
+		// Модель и звуки — от родного юнита npc_dota_bex_cosmic_horror (scripts/npc/npc_units.txt в pak01).
+		// Родной BaseClass npc_dota_unit_bex_cosmic_horror не берём: у него своя логика движка.
+		"Model"					"models/heroes/bex/bloblet_01.vmdl"
+		"ModelScale"			"0.7"
 		"ProjectileModel"		""
-		"SoundSet"				"Creep_Good_Melee"
+		"SoundSet"				"Bex.Bogglet"
 		"IsSummoned"			"0"
 		"ConsideredHero"		"0"
 		"CanBeDominated"		"0"

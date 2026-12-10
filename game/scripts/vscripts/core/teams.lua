@@ -18,7 +18,7 @@ function BexTeams:Setup()
 end
 
 -- Если на стороне Бекс никого нет — переводим случайного игрока Radiant.
--- [проверить] работает ли SetCustomTeamAssignment в момент перехода к выбору героев.
+-- Проверено 10.12.2026 (1 игрок в Radiant): SetCustomTeamAssignment на входе в HERO_SELECTION срабатывает.
 function BexTeams:EnsureBexPlayer()
 	if #BexUtil.GetTeamPlayerIDs(BEX_CONFIG.bex_team) > 0 then
 		return
@@ -35,7 +35,7 @@ function BexTeams:EnsureBexPlayer()
 end
 
 -- Пробуем сразу назначить Бекс игроку Dire на экране выбора героев.
--- [проверить] наличие SetSelectedHero в текущем API; если нет — сработает замена при спавне.
+-- Проверено 10.12.2026: SetSelectedHero есть и сразу выдаёт Бекс (выбор героя пропускается).
 function BexTeams:ForceBexSelection()
 	for _, pid in ipairs(BexUtil.GetTeamPlayerIDs(BEX_CONFIG.bex_team)) do
 		local player = PlayerResource:GetPlayer(pid)

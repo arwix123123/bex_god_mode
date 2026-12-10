@@ -4,7 +4,8 @@
 // v 0..100; st: 1 срыв, 2 оцепенение; cl: 1 прояснение.
 
 var bars = {};
-var root = $("#BexMadnessRoot");
+// Корневой панели layout нельзя давать id (ошибка компиляции), берём её как контекстную.
+var root = $.GetContextPanel();
 
 function GetBar(idx) {
 	if (bars[idx]) return bars[idx];

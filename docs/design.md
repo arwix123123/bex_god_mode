@@ -4,7 +4,7 @@
 
 ## Важно
 - Родные скиллы Bex & Bogg написаны Valve в движке: цифры меняются через KV, а поведение — нет. Поэтому все способности Бекс в этом режиме пишем ЗАНОВО на Lua как свои (ability_lua / modifier_lua), используя её модель, иконки, звуки и частицы. Безумие тоже своим Lua-модификатором (родные числа — в docs/bex_reference.md).
-- Внутренние имена: герой `npc_dota_hero_bex`; способности `bex_cosmic_horrors`, `bex_eldritch_grasp`, `bex_shriek`, `bex_howling_mass`, `bex_engorge`, `bex_madness`, `bex_tendril`; юнит `bex_cosmic_horrors_unit`.
+- Внутренние имена: герой `npc_dota_hero_bex`; способности `bex_cosmic_horrors`, `bex_eldritch_grasp`, `bex_shriek`, `bex_howling_mass`, `bex_engorge`, `bex_madness`, `bex_tendril` (Аганим), служебные `bex_shriek_stop`, `bex_cosmic_horrors_unit` (скрытая подспособность); юниты `npc_dota_bex_cosmic_horror` (модель `models/heroes/bex/bloblet_01.vmdl`), `npc_dota_bex_cosmic_horror_lesser`, `npc_dota_bex_tendril`. Сверено с pak01 10.12.2026.
 
 ## Суть
 Обычная карта Доты, асимметрия 1 против 5. Один игрок — Bex & Bogg в «режиме бога» (Dire, максимум 1 игрок), до пяти игроков — обычные герои (Radiant). Команда выбирается на экране выбора команд при заходе; игрок Dire автоматически получает Bex & Bogg. Если в Dire никого нет — назначить случайного игрока.
