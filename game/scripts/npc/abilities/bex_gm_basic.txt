@@ -1,0 +1,93 @@
+// Базовые способности Бекс (модуль B). Подключается через #base.
+// Родные значения — docs/bex_reference.md; множители из bex_config.lua применяются в Lua.
+"DOTAAbilities"
+{
+	"bex_gm_cosmic_horrors"
+	{
+		"BaseClass"				"ability_lua"
+		"ScriptFile"			"abilities/bex_gm_cosmic_horrors"
+		"AbilityTextureName"	"bex_cosmic_horrors"
+		"AbilityBehavior"		"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE"
+		"AbilityUnitDamageType"	"DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType"		"SPELL_IMMUNITY_ENEMIES_NO"
+		"SpellDispellableType"	"SPELL_DISPELLABLE_YES"
+		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_1"
+		"MaxLevel"				"4"
+		"AbilityCastRange"		"900"
+		"AbilityCastPoint"		"0.3"
+		"AbilityCooldown"		"16"
+		"AbilityManaCost"		"90 110 130 150"
+		"AbilityValues"
+		{
+			"min_range"					"200"
+			"projectile_travel_time"	"0.75"
+			"impact_radius"				"275"
+			"impact_damage"				"50 75 100 125"
+			"impact_madness"			"8"
+			"root_duration"				"1.0 1.5 2.0 2.5"
+		}
+	}
+
+	"bex_gm_eldritch_grasp"
+	{
+		"BaseClass"				"ability_lua"
+		"ScriptFile"			"abilities/bex_gm_eldritch_grasp"
+		"AbilityTextureName"	"bex_eldritch_grasp"
+		// Точечный каст + огромная дальность = глобальный каст на своё здание (в т. ч. с миникарты).
+		"AbilityBehavior"		"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE"
+		"AbilityUnitDamageType"	"DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType"		"SPELL_IMMUNITY_ENEMIES_NO"
+		"SpellDispellableType"	"SPELL_DISPELLABLE_NO"
+		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_2"
+		"AbilitySound"			"Hero_Warlock.ShadowWordCastGood"
+		"MaxLevel"				"4"
+		"AbilityCastRange"		"99999"
+		"AbilityCastPoint"		"0.0"
+		// родное 26 22 18 14 x w_cd_mult (0.8) — скопировано вручную, при смене множителя править здесь
+		"AbilityCooldown"		"20.8 17.6 14.4 11.2"
+		"AbilityManaCost"		"80 90 100 110"
+		"AbilityValues"
+		{
+			"cast_range_unit"		"700"
+			"building_pick_radius"	"400"
+			"unit_pick_radius"		"250"
+			"duration"				"3.0"
+			"tick_interval"			"0.5"
+			"first_tick_delay"		"0.25"
+			"tentacle_range"		"425 475 525 575"
+			"latch_range"			"650 700 750 800"
+			"damage_per_second"		"10 15 20 25"
+			"madness_per_second"	"4"
+			"pull_to_range"			"150"
+			"pull_speed"			"1800"
+			"pull_damage"			"60 90 120 150"
+			"pull_madness"			"14"
+			"max_pull_time"			"2.0"
+			"slow_pct"				"25 30 35 40"
+			"attackspeed_slow"		"0"
+		}
+	}
+
+	"bex_gm_shriek"
+	{
+		"BaseClass"				"ability_lua"
+		"ScriptFile"			"abilities/bex_gm_shriek"
+		"AbilityTextureName"	"bex_shriek"
+		"AbilityBehavior"		"DOTA_ABILITY_BEHAVIOR_TOGGLE | DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_ATTACK"
+		"AbilityUnitDamageType"	"DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType"		"SPELL_IMMUNITY_ENEMIES_NO"
+		"MaxLevel"				"4"
+		"AbilityCastPoint"		"0.0"
+		"AbilityCooldown"		"21 18 15 12"
+		"AbilityManaCost"		"100 110 120 130"
+		"AbilityValues"
+		{
+			// 20 снарядов за 4 с = 5 попаданий в секунду (шаг 0.2 с в модификаторе)
+			"cone_range"				"1100"
+			"projectile_width_start"	"80"
+			"projectile_width_end"		"300"
+			"damage"					"10 20 30 40"
+			"madness"					"4"
+		}
+	}
+}
