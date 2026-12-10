@@ -94,7 +94,7 @@
 	{
 		"BaseClass"				"ability_lua"
 		"ScriptFile"			"abilities/bex_gm_eye_of_shuggoth"
-		"AbilityTextureName"	"bex_madness"	// [проверить] иконка-заглушка
+		"AbilityTextureName"	"bex_gm_eye_of_shuggoth"	// своя иконка (resource/flash3/images/spellicons)
 		"AbilityBehavior"		"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
 		"Innate"				"1"
 		"MaxLevel"				"1"
@@ -123,7 +123,7 @@
 	{
 		"BaseClass"				"ability_lua"
 		"ScriptFile"			"abilities/bex_gm_whisper"
-		"AbilityTextureName"	"bex_shriek"	// [проверить] иконка-заглушка
+		"AbilityTextureName"	"bex_gm_whisper"	// своя иконка (resource/flash3/images/spellicons)
 		"AbilityBehavior"		"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
 		"MaxLevel"				"1"
 	}
