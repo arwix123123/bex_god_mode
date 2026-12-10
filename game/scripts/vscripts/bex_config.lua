@@ -183,4 +183,21 @@ BEX_CONFIG.eclipse_pct = 5                          -- прибавка к па�
 BEX_CONFIG.roshan_mass = 6                          -- массы за убийство Рошана
 BEX_CONFIG.roshan_gold = 800                        -- золото за убийство Рошана
 
+-- === Дополнительные ключи (добавлены при интеграции модулей) ===
+BEX_CONFIG.madness_native_duration = 2.5   -- родная длительность срыва героя (bex_madness debuff_duration)
+BEX_CONFIG.berserk_window = 60             -- окно (с) для лимита срывов berserk_cap_per_min
+BEX_CONFIG.madness_kill_xp_share = 0       -- доп. опыт Бекс за убийство сорвавшимся (0: долю опыта уже даёт экономика, иначе будет двойной учёт)
+BEX_CONFIG.army_ai_interval = 0.5          -- как часто (с) думает ИИ армии
+BEX_CONFIG.horror_aggro_range = 1500       -- радиус, в котором ужасы бегут на вражеского героя
+BEX_CONFIG.q_horror_bounty_mult = 0.5      -- награда за ужасов от Q (доля от обычной)
+BEX_CONFIG.horror_madness_on_hit = 4       -- безумие за удар ужаса (родное значение 4)
+BEX_CONFIG.hero_death_xp_base = 100        -- база опыта за смерть героя для доли Бекс [проверить, приблизительно]
+BEX_CONFIG.hero_death_xp_per_level = 15    -- + опыт за уровень убитого героя [проверить, приблизительно]
+BEX_CONFIG.eye_building_vision = 400       -- Око: бонус обзора зданий Бекс
+BEX_CONFIG.eye_madness_threshold = 50      -- Око: порог Безумия для раскрытия врага
+BEX_CONFIG.eye_reveal_time = 3             -- Око: длительность раскрытия (с)
+BEX_CONFIG.rift_interrupt_cd_mult = 0.5    -- Разлом: доля КД при прерывании
+BEX_CONFIG.rift_pick_radius = 1200         -- Разлом: радиус поиска цели вокруг точки клика
+
+
 return BEX_CONFIG

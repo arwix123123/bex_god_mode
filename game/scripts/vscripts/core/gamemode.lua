@@ -20,6 +20,34 @@ function BexGameMode:Init()
 
 	self:RegisterCommands()
 	BexLives:Publish()
+	self:InitSystems()
+end
+
+-- Системы этапа 1. Каждая подписывается на шину событий и регистрирует свои тест-команды.
+-- Безумие ставит общий SetExecuteOrderFilter само (своего фильтра у режима пока нет).
+function BexGameMode:InitSystems()
+	local systems = {
+		{ "BexMadness", BexMadness }, { "BexGrasp", BexGrasp }, { "BexArmy", BexArmy },
+		{ "BexTentacles", BexTentacles }, { "BexEconomy", BexEconomy },
+		{ "BexMass", BexMass }, { "BexUnlocks", BexUnlocks },
+	}
+	for _, entry in ipairs(systems) do
+		local name, sys = entry[1], entry[2]
+		if sys and sys.Init then
+			local ok, err = pcall(sys.Init, sys)
+			BexUtil.Log(ok and ("Система запущена: " .. name) or ("ОШИБКА запуска " .. name .. ": " .. tostring(err)))
+		else
+			BexUtil.Log("Система не найдена: " .. name)
+		end
+	end
+
+	-- «Сбор» армии не прокачивается очками умений: выдаём 1 уровень при спавне Бекс.
+	self:On("npc_spawned", function(data)
+		if BexLives:IsBex(data.unit) then
+			local rally = data.unit:FindAbilityByName("bex_gm_rally")
+			if rally and rally:GetLevel() < 1 then rally:SetLevel(1) end
+		end
+	end)
 end
 
 -- === Шина событий ===

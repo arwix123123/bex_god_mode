@@ -1,0 +1,130 @@
+// Способности модуля C: R «Воющая масса», R2 «Поглощение», D «Разлом», врождённая «Око Шаггота»,
+// заглушки этапа 2 (Зов Бездны, Шёпот Бездны). Подключается интегратором через #base.
+// Значения AbilityValues — родные из docs/bex_reference.md; множители режима применяются в Lua (BEX_CONFIG).
+// Уровни способностей выдаёт BexUnlocks (NOT_LEARNABLE: очки умений на них не тратятся).
+"DOTAAbilities"
+{
+	//=================================================================================================================
+	// R «Воющая масса»
+	//=================================================================================================================
+	"bex_gm_howling_mass"
+	{
+		"BaseClass"				"ability_lua"
+		"ScriptFile"			"abilities/bex_gm_howling_mass"
+		"AbilityTextureName"	"bex_howling_mass"
+		"AbilityBehavior"		"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
+		"AbilityType"			"DOTA_ABILITY_TYPE_ULTIMATE"
+		"AbilityUnitDamageType"	"DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType"		"SPELL_IMMUNITY_ENEMIES_NO"
+		"SpellDispellableType"	"SPELL_DISPELLABLE_NO"
+		"FightRecapLevel"		"2"
+		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_4"
+		"MaxLevel"				"3"
+		"AbilityCastPoint"		"1.0"
+		"AbilityManaCost"		"200 275 350"
+		"AbilityCooldown"		"110 100 90"	// Lua умножает на r_cd_mult
+		"AbilityValues"
+		{
+			"duration"					"12 13 14"		// Lua умножает на r_duration_mult
+			"shield_base"				"600 1200 1800"	// Lua умножает на r_barrier_mult и P
+			"slow_resistance"			"100"
+			"max_velocity"				"550"
+			"damage_tick_rate"			"0.25"
+			"damage_per_second"			"100 140 180"
+			"damage_radius"				"250"
+			"madness_per_second"		"18 20 22"
+			"tree_destroy_radius"		"250"
+		}
+	}
+
+	//=================================================================================================================
+	// R2 «Поглощение» (занимает слот R на время формы)
+	//=================================================================================================================
+	"bex_gm_engorge"
+	{
+		"BaseClass"				"ability_lua"
+		"ScriptFile"			"abilities/bex_gm_engorge"
+		"AbilityTextureName"	"bex_engorge"
+		"AbilityBehavior"		"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
+		"AbilityType"			"DOTA_ABILITY_TYPE_ULTIMATE"
+		"AbilityUnitDamageType"	"DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType"		"SPELL_IMMUNITY_ENEMIES_NO"
+		"SpellDispellableType"	"SPELL_DISPELLABLE_NO"
+		"FightRecapLevel"		"2"
+		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_3"
+		"MaxLevel"				"3"
+		"AbilityCastPoint"		"0.3"
+		"AbilityManaCost"		"100"
+		"AbilityCooldown"		"30"
+		"AbilityValues"
+		{
+			"radius"						"350"
+			"engorge_duration"				"2.0"
+			"engorge_damage"				"150 225 300"
+			"engorge_madness"				"25"
+			"knockback_enemy_duration"		"0.5"
+			"knockback_enemy_distance"		"250"
+			"knockback_enemy_height"		"300"
+			"modelscale"					"30"
+			"shield_per_hero"				"0"
+		}
+	}
+
+	//=================================================================================================================
+	// D «Разлом»
+	//=================================================================================================================
+	"bex_gm_rift"
+	{
+		"BaseClass"				"ability_lua"
+		"ScriptFile"			"abilities/bex_gm_rift"
+		"AbilityTextureName"	"bex_cosmic_horrors"	// [проверить] иконка-заглушка; заменить на свою
+		"AbilityBehavior"		"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_CHANNELED | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING"
+		"AbilityCastRange"		"99999"
+		"AbilityCastPoint"		"0.0"
+		"AbilityManaCost"		"100"
+		// КД и время подготовки задаёт Lua (rift_cd по уровням Бекс, rift_channel_*).
+		"AbilityChannelTime"	"3.0"	// для полосы подготовки в интерфейсе; реальное время — GetChannelTime
+		"MaxLevel"				"1"
+	}
+
+	//=================================================================================================================
+	// Врождённая «Око Шаггота»
+	//=================================================================================================================
+	"bex_gm_eye_of_shuggoth"
+	{
+		"BaseClass"				"ability_lua"
+		"ScriptFile"			"abilities/bex_gm_eye_of_shuggoth"
+		"AbilityTextureName"	"bex_madness"	// [проверить] иконка-заглушка
+		"AbilityBehavior"		"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
+		"Innate"				"1"
+		"MaxLevel"				"1"
+	}
+
+	//=================================================================================================================
+	// F «Зов Бездны» — ЗАГЛУШКА этапа 2
+	//=================================================================================================================
+	"bex_gm_call_of_abyss"
+	{
+		"BaseClass"				"ability_lua"
+		"ScriptFile"			"abilities/bex_gm_call_of_abyss"
+		"AbilityTextureName"	"bex_tendril"	// [проверить] иконка-заглушка
+		"AbilityBehavior"		"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
+		"AbilityUnitTargetTeam"	"DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitTargetType"	"DOTA_UNIT_TARGET_BUILDING"
+		"AbilityCastRange"		"99999"
+		"AbilityManaCost"		"150"
+		"MaxLevel"				"1"
+	}
+
+	//=================================================================================================================
+	// «Шёпот Бездны» (Пробуждение I) — ЗАГЛУШКА этапа 2
+	//=================================================================================================================
+	"bex_gm_whisper"
+	{
+		"BaseClass"				"ability_lua"
+		"ScriptFile"			"abilities/bex_gm_whisper"
+		"AbilityTextureName"	"bex_shriek"	// [проверить] иконка-заглушка
+		"AbilityBehavior"		"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
+		"MaxLevel"				"1"
+	}
+}

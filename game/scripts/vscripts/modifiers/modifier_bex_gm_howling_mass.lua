@@ -1,0 +1,105 @@
+-- Форма «Воющая масса»: скорость, барьер, иммунитет к замедлениям, урон и безумие вокруг,
+-- на время формы вместо R доступна R2 «Поглощение».
+if not BEX_CONFIG then require("bex_config") end
+
+modifier_bex_gm_howling_mass = class({})
+
+function modifier_bex_gm_howling_mass:IsHidden() return false end
+function modifier_bex_gm_howling_mass:IsDebuff() return false end
+function modifier_bex_gm_howling_mass:IsPurgable() return false end
+function modifier_bex_gm_howling_mass:GetTexture() return "bex_howling_mass" end
+
+function modifier_bex_gm_howling_mass:CheckState()
+	-- Шар катится сквозь юнитов [проверить: родная физика в KV не описана].
+	return { [MODIFIER_STATE_NO_UNIT_COLLISION] = true }
+end
+
+function modifier_bex_gm_howling_mass:DeclareFunctions()
+	return {
+		MODIFIER_PROPERTY_MOVESPEED_BASE_OVERRIDE,
+		MODIFIER_PROPERTY_SLOW_RESISTANCE, -- [проверить] имя свойства; запасной вариант — _STACKING
+		MODIFIER_PROPERTY_TOTAL_CONSTANT_BLOCK,
+	}
+end
+
+function modifier_bex_gm_howling_mass:OnCreated()
+	local ab = self:GetAbility()
+	if not ab then return end
+	self.slow_res = ab:GetSpecialValueFor("slow_resistance")
+	self.max_velocity = ab:GetSpecialValueFor("max_velocity")
+
+	if not IsServer() then return end
+	self.tick = ab:GetSpecialValueFor("damage_tick_rate")
+	self.dps = ab:GetSpecialValueFor("damage_per_second")
+	self.radius = ab:GetSpecialValueFor("damage_radius")
+	self.madness_ps = ab:GetSpecialValueFor("madness_per_second")
+	self.tree_radius = ab:GetSpecialValueFor("tree_destroy_radius")
+	-- Барьер: родной щит x r_barrier_mult x P (масштаб силы режима).
+	self.barrier = ab:GetSpecialValueFor("shield_base") * BEX_CONFIG.r_barrier_mult * BexScale:GetP()
+
+	-- R2 «Поглощение» занимает слот R на время формы.
+	local caster = self:GetParent()
+	local engorge = caster:FindAbilityByName("bex_gm_engorge")
+	if engorge then
+		caster:SwapAbilities("bex_gm_howling_mass", "bex_gm_engorge", false, true)
+		self.swapped = true
+	end
+	self:StartIntervalThink(self.tick)
+end
+
+function modifier_bex_gm_howling_mass:OnDestroy()
+	if not IsServer() then return end
+	local caster = self:GetParent()
+	if self.swapped and IsValidEntity(caster) then
+		caster:SwapAbilities("bex_gm_engorge", "bex_gm_howling_mass", false, true)
+	end
+end
+
+function modifier_bex_gm_howling_mass:OnIntervalThink()
+	local caster = self:GetParent()
+	local ab = self:GetAbility()
+	if not ab or not caster:IsAlive() then return end
+	local pos = caster:GetAbsOrigin()
+
+	GridNav:DestroyTreesAroundPoint(pos, self.tree_radius, false)
+
+	local enemies = FindUnitsInRadius(caster:GetTeamNumber(), pos, nil, self.radius,
+		DOTA_UNIT_TARGET_TEAM_ENEMY, DOTA_UNIT_TARGET_HERO + DOTA_UNIT_TARGET_BASIC,
+		DOTA_UNIT_TARGET_FLAG_NONE, FIND_ANY_ORDER, false)
+	for _, unit in ipairs(enemies) do
+		ApplyDamage({
+			victim = unit, attacker = caster, ability = ab,
+			damage = self.dps * self.tick, damage_type = DAMAGE_TYPE_MAGICAL,
+		})
+		if unit:IsRealHero() and BexMadness and BexMadness.Add then
+			BexMadness:Add(unit, self.madness_ps * self.tick, caster)
+		end
+	end
+end
+
+function modifier_bex_gm_howling_mass:GetModifierMoveSpeedOverride()
+	return self.max_velocity
+end
+
+function modifier_bex_gm_howling_mass:GetModifierSlowResistance()
+	return self.slow_res
+end
+
+-- Барьер поглощает входящий урон, пока не исчерпан.
+function modifier_bex_gm_howling_mass:GetModifierTotal_ConstantBlock(params)
+	if not IsServer() or not self.barrier or self.barrier <= 0 then return 0 end
+	local absorbed = math.min(self.barrier, params.damage)
+	self.barrier = self.barrier - absorbed
+	return absorbed
+end
+
+-- Для «Поглощения» (talent shield_per_hero): добавить барьер.
+function modifier_bex_gm_howling_mass:AddBarrier(amount)
+	if IsServer() and amount and amount > 0 then
+		self.barrier = (self.barrier or 0) + amount
+	end
+end
+
+function modifier_bex_gm_howling_mass:GetBarrier()
+	return self.barrier or 0
+end

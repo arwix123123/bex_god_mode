@@ -1,5 +1,6 @@
 <root>
 	<Panel>
 		<CustomUIElement type="Hud" layoutfile="file://{resources}/layout/custom_game/bex_lives.xml" />
+		<CustomUIElement type="Hud" layoutfile="file://{resources}/layout/custom_game/bex_madness.xml" />
 	</Panel>
 </root>

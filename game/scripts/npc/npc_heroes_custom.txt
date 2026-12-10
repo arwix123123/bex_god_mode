@@ -1,0 +1,48 @@
+// Переопределение героя Bex & Bogg под режим (модуль C).
+// Остальные поля героя (модель, характеристики, звуки) остаются родными.
+//
+// Раскладка. AbilityLayout 6: видны первые 6 способностей без HIDDEN (клавиши Q W E D F R):
+//   Q Космические ужасы | W Хватка | E Вопль | D Разлом | F Сбор армии | R Воющая масса
+// (интеграция: «Сбор» перенесён в видимый слот F; заглушка «Зов Бездны» — в слот 9 до этапа 2)
+// Слот 7 «Поглощение» скрыт и на время формы R меняется местами с R (SwapAbilities).
+// Слоты 8..9: врождённая «Око», «Сбор» армии (скрытая подкнопка, модуль D).
+// Слоты 10..17 (талантовые) заполнены пустышками: родные таланты ссылались на родные способности.
+// Слот 18: «Шёпот Бездны» (заглушка этапа 2, вне видимых 6 — выводится интегратором/Panorama).
+"DOTAHeroes"
+{
+	"npc_dota_hero_bex"
+	{
+		"override_hero"		"npc_dota_hero_bex"
+		"AbilityLayout"		"6"
+
+		"Ability1"		"bex_gm_cosmic_horrors"
+		"Ability2"		"bex_gm_eldritch_grasp"
+		"Ability3"		"bex_gm_shriek"
+		"Ability4"		"bex_gm_rift"
+		"Ability5"		"bex_gm_rally"
+		"Ability6"		"bex_gm_howling_mass"
+		"Ability7"		"bex_gm_engorge"
+		"Ability8"		"bex_gm_eye_of_shuggoth"
+		"Ability9"		"bex_gm_call_of_abyss"
+
+		"Ability10"		"generic_hidden"
+		"Ability11"		"generic_hidden"
+		"Ability12"		"generic_hidden"
+		"Ability13"		"generic_hidden"
+		"Ability14"		"generic_hidden"
+		"Ability15"		"generic_hidden"
+		"Ability16"		"generic_hidden"
+		"Ability17"		"generic_hidden"
+
+		"Ability18"		"bex_gm_whisper"
+
+		// Родные AbilityDraftAbilities указывали на старые способности.
+		"AbilityDraftAbilities"
+		{
+			"Ability1"		"bex_gm_cosmic_horrors"
+			"Ability2"		"bex_gm_eldritch_grasp"
+			"Ability3"		"bex_gm_shriek"
+			"Ability4"		"bex_gm_howling_mass"
+		}
+	}
+}

@@ -1,13 +1,13 @@
 // Описание аддона «Бекс против пятерых».
-// "maps" — имя карты (файл .vmap в content\dota_addons\bex_god_mode\maps).
-// Вопрос с картой открыт: см. docs\README.md, раздел «Карта».
+// "maps" — карта кастомки. "dota" — обычная карта Доты (запуск: dota_launch_custom_game bex_god_mode dota).
+// [проверить] что крипы, башни, Рошан и магазин работают на ней в кастомке; см. docs\README.md, раздел «Карта».
 "AddonInfo"
 {
 	"TeamCount"		"2"
-	"maps"			"bex_dota"
+	"maps"			"dota"
 	"IsPlayable"	"1"
 
-	"bex_dota"
+	"dota"
 	{
 		"MaxPlayers"	"6"
 	}
