@@ -77,7 +77,7 @@
 	{
 		"BaseClass"				"ability_lua"
 		"ScriptFile"			"abilities/bex_gm_rift"
-		"AbilityTextureName"	"bex_cosmic_horrors"	// [проверить] иконка-заглушка; заменить на свою
+		"AbilityTextureName"	"bex_gm_rift"	// своя иконка: game/resource/flash3/images/spellicons/bex_gm_rift.png
 		"AbilityBehavior"		"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_CHANNELED | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING"
 		"AbilityCastRange"		"99999"
 		"AbilityCastPoint"		"0.0"

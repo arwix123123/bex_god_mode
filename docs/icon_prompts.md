@@ -62,5 +62,7 @@ crimson iris glowing, violet cosmic background, the eye staring straight at the 
 Исходники в полном размере кладите в `art/icons/` в корне репозитория (`C:\Users\butsa\bex_god_mode\art\icons\`).
 Я уменьшу их до 128×128, положу в папку иконок аддона и пропишу `AbilityTextureName` с теми же именами
 (`bex_gm_rift`, `bex_gm_rally`, `bex_gm_call_of_abyss`, `bex_gm_whisper`, `bex_gm_eye_of_shuggoth`).
-Каким способом движок лучше подхватывает свои иконки (`resource/flash3/images/spellicons/*.png` или
-Panorama `file://{images}/...`), проверю в игре на первой же готовой картинке.
+Проверено 10.12.2026 на Разломе: PNG 128×128 в `game/resource/flash3/images/spellicons/<имя>.png` плюс
+`"AbilityTextureName" "<имя>"` работает, иконка видна в игре без компиляции.
+
+Готово: `bex_gm_rift`. Ждут: `bex_gm_rally`, `bex_gm_call_of_abyss`, `bex_gm_whisper`, `bex_gm_eye_of_shuggoth`.

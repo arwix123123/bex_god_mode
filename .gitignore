@@ -10,7 +10,7 @@ game/tools_thumbnail_cache.sqlite3*
 # docs/ подключены в папку аддона ссылкой game/docs
 game/docs
 # Файлы шаблона Workshop Tools (не наши)
-game/resource/flash3/
+game/resource/flash3/custom_ui.txt
 game/materials/particle/basic_*
 game/particles/basic_*/
 content/maps/template_map.vmap
