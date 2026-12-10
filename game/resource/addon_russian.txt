@@ -1,0 +1,11 @@
+"lang"
+{
+	"Language"		"russian"
+	"Tokens"
+	{
+		"addon_game_name"		"Бекс против пятерых"
+		"DOTA_GoodGuys"			"Охотники"
+		"DOTA_BadGuys"			"Бекс"
+		"bex_lives_title"		"Жизни Бекс"
+	}
+}

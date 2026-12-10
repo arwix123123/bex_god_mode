@@ -1,0 +1,14 @@
+// Описание аддона «Бекс против пятерых».
+// "maps" — имя карты (файл .vmap в content\dota_addons\bex_god_mode\maps).
+// Вопрос с картой открыт: см. docs\README.md, раздел «Карта».
+"AddonInfo"
+{
+	"TeamCount"		"2"
+	"maps"			"bex_dota"
+	"IsPlayable"	"1"
+
+	"bex_dota"
+	{
+		"MaxPlayers"	"6"
+	}
+}

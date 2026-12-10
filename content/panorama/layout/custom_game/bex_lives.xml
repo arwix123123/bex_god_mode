@@ -1,0 +1,12 @@
+<root>
+	<styles>
+		<include src="file://{resources}/styles/custom_game/bex_lives.css" />
+	</styles>
+	<scripts>
+		<include src="file://{resources}/scripts/custom_game/bex_lives.js" />
+	</scripts>
+	<Panel class="BexLivesRoot" hittest="false">
+		<Label class="BexLivesTitle" text="#bex_lives_title" />
+		<Panel id="BexEyes" class="BexEyes" />
+	</Panel>
+</root>

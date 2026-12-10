@@ -1,0 +1,11 @@
+"lang"
+{
+	"Language"		"english"
+	"Tokens"
+	{
+		"addon_game_name"		"Bex vs Five"
+		"DOTA_GoodGuys"			"Hunters"
+		"DOTA_BadGuys"			"Bex"
+		"bex_lives_title"		"Bex lives"
+	}
+}
