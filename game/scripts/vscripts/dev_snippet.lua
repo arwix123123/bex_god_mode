@@ -186,6 +186,25 @@ elseif T == 43 or T == 44 or T == 45 then
 		PlayerResource:SetCameraTarget(bex:GetPlayerOwnerID(), bex)
 		P("at", target:GetUnitName(), "scale", target:GetModelScale(), "prop", tostring(target._bexProp))
 	end
+elseif T == 46 or T == 47 then
+	for _, tw in pairs(Entities:FindAllByClassname("npc_dota_tower")) do
+		if tw:GetUnitName() == "npc_dota_badguys_tower1_mid" then
+			P("before", tw:GetModelName(), "class", tw:GetClassname(), "scale", tw:GetModelScale())
+			if T == 47 then
+				tw:SetOriginalModel("models/bex_gm/bex_gm_tower.vmdl"); tw:SetModel("models/bex_gm/bex_gm_tower.vmdl")
+				P("after", tw:GetModelName(), "color", tw:GetRenderColor(), "alpha", tw:GetRenderAlpha())
+				tw:SetRenderColor(255, 255, 255)
+			end
+		end
+	end
+elseif T == 48 then
+	for _, tw in pairs(Entities:FindAllByClassname("npc_dota_tower")) do
+		if tw:GetUnitName() == "npc_dota_badguys_tower1_mid" then
+			P("angles before", tw:GetAnglesAsVector(), "fwd", tw:GetForwardVector())
+			tw:SetForwardVector(Vector(1, 1, 0):Normalized())
+			P("angles after", tw:GetAnglesAsVector())
+		end
+	end
 elseif T == 8 then
 	-- перенести уже созданных тестовых героев к Бекс
 	local i = 0

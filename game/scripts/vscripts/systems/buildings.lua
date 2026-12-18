@@ -1,6 +1,12 @@
--- Свои модели зданий команды Бекс (Dire).
+-- Свои модели зданий команды Бекс (Dire): прямая замена модели самого здания.
 -- Модели: content/models/bex_gm/*.vmdl (из Tripo по концептам art/concepts, подготовка — content/dev/prep_building.py).
--- У своих моделей нет анимации разрушения: при гибели здание пропадает, поверх играем родной взрыв Bex.
+--
+-- Проверено в игре 18.12.2026:
+--  * SetOriginalModel + SetModel меняют модель и на сервере, и на экране (первая проба «не сработала» только потому,
+--    что модель тогда была в 100 раз больше нужного);
+--  * у зданий Dire затемняющий оттенок (render color ~65/78/63) — без SetRenderColor(255,255,255) своя модель почти чёрная;
+--  * ключ "Model" в npc_units_custom.txt для зданий карты модель НЕ меняет (её задаёт сама карта), "ModelScale" — меняет.
+-- У своих моделей нет анимации разрушения: при гибели здание скрываем и играем родной взрыв Bex.
 
 BexBuildings = BexBuildings or {}
 
@@ -24,12 +30,6 @@ local function Kind(b)
 	return nil
 end
 
--- Проверено 18.12.2026: SetModel на башне меняет модель только на сервере — клиент продолжает рисовать
--- родную башню (в т. ч. косметическую), SetRenderAlpha(0) её не прячет, AddNoDraw прячет вместе с полосой здоровья.
--- Рабочий способ: нашу модель ставим отдельным prop_dynamic, а родную уменьшаем (INNER_SCALE), чтобы она
--- целиком пряталась внутри нашей: полоса здоровья остаётся на месте, по зданию по-прежнему можно кликнуть.
-local INNER_SCALE = 0.4
-
 function BexBuildings:Apply(b)
 	if not b or not IsValidEntity(b) or b._bexModelDone then return end
 	if b:GetTeamNumber() ~= BEX_CONFIG.bex_team then return end
@@ -37,21 +37,16 @@ function BexBuildings:Apply(b)
 	local model = kind and self.MODELS[kind]
 	if not model then return end
 	b._bexModelDone = true
-
-	-- Лицом к вражескому трону (у модели «перед» — ось +X).
-	local yaw = 225
+	b:SetOriginalModel(model)
+	b:SetModel(model)
+	b:SetModelScale(self.SCALE[kind] or 1.0)
+	b:SetRenderColor(255, 255, 255)
+	-- Лицом к вражескому трону (у моделей «перед» — ось +X).
 	local fort = Entities:FindByName(nil, "dota_goodguys_fort")
 	if fort then
 		local d = fort:GetAbsOrigin() - b:GetAbsOrigin()
-		yaw = math.deg(math.atan2(d.y, d.x))
+		b:SetAngles(0, math.deg(math.atan2(d.y, d.x)), 0)
 	end
-	local prop = SpawnEntityFromTableSynchronous("prop_dynamic", {
-		model = model, origin = b:GetAbsOrigin(), angles = "0 " .. yaw .. " 0", solid = 0,
-	})
-	if not prop then return end
-	prop:SetModelScale(self.SCALE[kind] or 1.0)
-	b._bexProp = prop
-	b:SetModelScale(INNER_SCALE)
 end
 
 function BexBuildings:ApplyAll()
@@ -68,7 +63,6 @@ end
 
 function BexBuildings:Init()
 	BexGameMode:On("pre_game", function() self:ApplyAll() end)
-	-- Гибель здания со своей моделью: родной взрыв Bex вместо анимации разрушения.
 	BexGameMode:On("entity_killed", function(d)
 		local b = d.killed
 		if b and b._bexModelDone then
@@ -77,7 +71,6 @@ function BexBuildings:Init()
 			ParticleManager:SetParticleControl(p, 1, b:GetAbsOrigin() + Vector(0, 0, 200))
 			ParticleManager:ReleaseParticleIndex(p)
 			b:AddNoDraw()
-			if b._bexProp and IsValidEntity(b._bexProp) then b._bexProp:RemoveSelf() end
 		end
 	end)
 	Convars:RegisterCommand("bex_buildings", function() self:ApplyAll() end, "Применить свои модели зданий Бекс", 0)

@@ -43,4 +43,5 @@
 		"VisionNighttimeRange"	"1000"
 		"UnitRelationshipClass"	"DOTA_NPC_UNIT_RELATIONSHIP_TYPE_DEFAULT"
 	}
+
 }

@@ -1,5 +1,5 @@
 """Blender (headless): подготовить модель здания из GLB (Tripo) к импорту в Source 2.
-blender -b --python prep_building.py -- <in.glb> <out_dir> <name> <height_units> [max_tris]
+blender -b --python prep_building.py -- <in.glb> <out_dir> <name> <height_units> [max_tris] [yaw_deg]
 Делает: объединяет меши, упрощает до max_tris, ставит на землю (низ = 0, центр по XY), масштабирует
 до высоты height_units, экспортирует <name>.fbx и текстуру <name>_color.png (плюс _emissive, если есть)."""
 import bpy, sys, os
@@ -8,6 +8,7 @@ from mathutils import Vector
 argv = sys.argv[sys.argv.index("--") + 1:]
 src, out_dir, name, height = argv[0], argv[1], argv[2], float(argv[3])
 max_tris = int(argv[4]) if len(argv) > 4 else 15000
+yaw_deg = float(argv[5]) if len(argv) > 5 else 0.0  # поворот вокруг вертикали: здания в игре не вращаются
 os.makedirs(out_dir, exist_ok=True)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -20,6 +21,8 @@ bpy.context.view_layer.objects.active = meshes[0]
 if len(meshes) > 1: bpy.ops.object.join()
 obj = bpy.context.view_layer.objects.active
 bpy.ops.object.parent_clear(type="CLEAR_KEEP_TRANSFORM")
+import math
+obj.rotation_euler[2] += math.radians(yaw_deg)
 bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
 
 def tris(o):
