@@ -60,6 +60,23 @@ elseif T == 4 then
 	local fort = Entities:FindByName(nil, "dota_badguys_fort")
 	P("fort", tostring(fort), fort and (fort:GetAbsOrigin() - o):Length2D())
 	if fort then bex:CastAbilityOnTarget(fort, a, bex:GetPlayerOwnerID()) end
+elseif T >= 10 and T <= 13 then
+	-- 10 каст Вопля, 11 состояние кнопок, 12 каст R, 13 каст Поглощения
+	local pid = bex:GetPlayerOwnerID()
+	if T == 10 then
+		local a = ab("bex_shriek"); a:EndCooldown(); bex:SetMana(bex:GetMaxMana()); bex:CastAbilityOnPosition(t, a, pid)
+	elseif T == 12 then
+		local a = ab("bex_howling_mass"); a:EndCooldown(); bex:SetMana(bex:GetMaxMana()); bex:CastAbilityNoTarget(a, pid)
+	elseif T == 13 then
+		local a = ab("bex_engorge"); a:EndCooldown(); bex:SetMana(bex:GetMaxMana()); bex:CastAbilityNoTarget(a, pid)
+	end
+	for _, n in ipairs({"bex_shriek", "bex_shriek_stop", "bex_howling_mass", "bex_engorge"}) do
+		local a = ab(n)
+		P(n, "idx", a:GetAbilityIndex(), "hidden", tostring(a:IsHidden()), "lvl", a:GetLevel(), "cd", string.format("%.1f", a:GetCooldownTimeRemaining()), "chan", tostring(a:IsChanneling()))
+	end
+	local names = {}
+	for _, m in ipairs(bex:FindAllModifiers()) do names[#names + 1] = m:GetName() end
+	P("bex mods", table.concat(names, " "), "mass", BexMass:Get(), "model", bex:GetModelName())
 elseif T == 8 then
 	-- перенести уже созданных тестовых героев к Бекс
 	local i = 0

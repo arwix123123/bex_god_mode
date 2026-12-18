@@ -112,6 +112,10 @@ function BexUnlocks:Refresh(first)
 	local eye = bex:FindAbilityByName("bex_gm_eye_of_shuggoth")
 	if eye and eye:GetLevel() < 1 then eye:SetLevel(1) end
 
+	-- Родное «Поглощение» держим на уровне родной R (на случай, если уровень R выдан не очками умений).
+	local r, eng = bex:FindAbilityByName("bex_howling_mass"), bex:FindAbilityByName("bex_engorge")
+	if r and eng and r:GetLevel() > 0 and eng:GetLevel() ~= r:GetLevel() then eng:SetLevel(r:GetLevel()) end
+
 	local changed = false
 	for _, def in ipairs(self.defs) do
 		local ability = bex:FindAbilityByName(def.name)
