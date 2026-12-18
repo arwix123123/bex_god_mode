@@ -144,6 +144,31 @@ elseif T == 30 or T == 31 then
 			if e then BEX_SNIP_PROPS[#BEX_SNIP_PROPS + 1] = e end
 		end
 	end
+elseif T == 40 then
+	-- перенести Бекс к башне T1 mid Dire, чтобы рассмотреть модель
+	for _, tw in pairs(Entities:FindAllByClassname("npc_dota_tower")) do
+		if tw:GetUnitName() == "npc_dota_badguys_tower1_mid" then
+			FindClearSpaceForUnit(bex, tw:GetAbsOrigin() + Vector(250, -250, 0), true)
+			PlayerResource:SetCameraTarget(bex:GetPlayerOwnerID(), bex); P("paused", tostring(GameRules:IsGamePaused()), "t", GameRules:GetGameTime(), "bexpos", bex:GetAbsOrigin(), "tw", tw:GetAbsOrigin())
+			P("tower model", tw:GetModelName(), "scale", tw:GetModelScale(), "hp", tw:GetHealth())
+		end
+	end
+elseif T == 41 then
+	for _, tw in pairs(Entities:FindAllByClassname("npc_dota_tower")) do
+		if tw:GetUnitName() == "npc_dota_badguys_tower1_mid" then if tw._prop and IsValidEntity(tw._prop) then tw._prop:RemoveSelf() end
+			tw:AddNoDraw()
+			tw._prop = SpawnEntityFromTableSynchronous("prop_dynamic", { model = "models/bex_gm/bex_gm_tower.vmdl", origin = tw:GetAbsOrigin(), angles = "0 0 0", scales = "1 1 1", solid = 0 })
+			P("prop", tostring(tw._prop), tw._prop and tw._prop:GetModelName())
+		end
+	end
+elseif T == 42 then
+	for _, tw in pairs(Entities:FindAllByClassname("npc_dota_tower")) do
+		if tw:GetUnitName() == "npc_dota_badguys_tower1_mid" then
+			tw:RemoveNoDraw(); tw:SetModelScale(1.0); tw:SetRenderAlpha(0); P("alpha", tw:GetRenderAlpha())
+			if tw._prop then tw._prop:SetModelScale(0.75); tw._prop:SetAngles(0, 225, 0) end
+
+		end
+	end
 elseif T == 8 then
 	-- перенести уже созданных тестовых героев к Бекс
 	local i = 0

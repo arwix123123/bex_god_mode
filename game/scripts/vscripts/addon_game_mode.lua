@@ -16,6 +16,7 @@ require("systems/tentacles")
 require("systems/economy")
 require("systems/mass")
 require("systems/unlocks")
+require("systems/buildings")
 
 local PRECACHE_PARTICLES = {
 	-- модуль B (Q, W, E)
@@ -45,6 +46,7 @@ function Precache(context)
 
 	-- Юнит ужаса армии (модуль D)
 	PrecacheUnitByNameSync("npc_bex_gm_horror", context)
+	BexBuildings.Precache(context)
 
 	for _, p in ipairs(PRECACHE_PARTICLES) do
 		PrecacheResource("particle", p, context)

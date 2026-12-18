@@ -29,7 +29,7 @@ function BexGameMode:InitSystems()
 	local systems = {
 		{ "BexMadness", BexMadness }, { "BexGrasp", BexGrasp }, { "BexArmy", BexArmy },
 		{ "BexTentacles", BexTentacles }, { "BexEconomy", BexEconomy },
-		{ "BexMass", BexMass }, { "BexUnlocks", BexUnlocks },
+		{ "BexMass", BexMass }, { "BexUnlocks", BexUnlocks }, { "BexBuildings", BexBuildings },
 	}
 	for _, entry in ipairs(systems) do
 		local name, sys = entry[1], entry[2]
