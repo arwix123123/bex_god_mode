@@ -159,10 +159,21 @@ function BexArmy:Rally(pos)
 		-- Держим сбор, пока не дойдут; тайм-аут = rally_cd (отдельного ключа нет).
 		u._bexRally = { pos = pos, untilT = now + BEX_CONFIG.rally_cd }
 		u._bexGoal = nil
-		self:AttackMove(u, pos)
+		self:MoveTo(u, pos)
 		n = n + 1
 	end
 	return n
+end
+
+-- Сбор: обычное движение, а не атака-движение — иначе ужасы остаются драться и в точку не идут
+-- (проверено 18.12.2026).
+function BexArmy:MoveTo(unit, pos)
+	ExecuteOrderFromTable({
+		UnitIndex = unit:entindex(),
+		OrderType = DOTA_UNIT_ORDER_MOVE_TO_POSITION,
+		Position = pos,
+		Queue = false,
+	})
 end
 
 -- === ИИ ===
@@ -196,17 +207,17 @@ end
 
 function BexArmy:UpdateUnit(unit, now)
 	if unit:IsStunned() or unit:IsHexed() or unit:IsCommandRestricted() then return end -- метод есть (проверено)
-	if unit:GetAttackTarget() then return end -- уже дерётся, не сбиваем замах
-
 	local rally = unit._bexRally
 	if rally then
 		if now > rally.untilT or (unit:GetAbsOrigin() - rally.pos):Length2D() < RALLY_ARRIVE then
 			unit._bexRally = nil
 		else
-			self:AttackMove(unit, rally.pos)
+			if not unit:IsMoving() then self:MoveTo(unit, rally.pos) end
 			return
 		end
 	end
+
+	if unit:GetAttackTarget() then return end -- уже дерётся, не сбиваем замах
 
 	local heroes = FindUnitsInRadius(unit:GetTeamNumber(), unit:GetAbsOrigin(), nil, AGGRO_RANGE,
 		DOTA_UNIT_TARGET_TEAM_ENEMY, DOTA_UNIT_TARGET_HERO,

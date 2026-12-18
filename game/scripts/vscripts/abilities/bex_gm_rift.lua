@@ -138,9 +138,8 @@ function bex_gm_rift:Resolve()
 	return self._resolved
 end
 
--- [проверить] вызывается ли GetChannelTime до/после OnSpellStart; Resolve безопасен в обоих случаях.
-function bex_gm_rift:GetChannelTime()
-	if not IsServer() then return BEX_CONFIG.rift_channel_bld end
+-- Время подготовки (ведёт modifier_bex_gm_rift_channel, а не канал движка).
+function bex_gm_rift:GetPrepTime()
 	local pick = self:Resolve()
 	if pick and pick.kind == "horror" then return BEX_CONFIG.rift_channel_horror end
 	return BEX_CONFIG.rift_channel_bld
@@ -158,7 +157,7 @@ function bex_gm_rift:OnSpellStart()
 	self._target = pick.unit
 	self._kind = pick.kind
 	local exit_pos = pick.unit:GetAbsOrigin()
-	local time = self:GetChannelTime()
+	local time = self:GetPrepTime()
 	local enemy_team = BEX_CONFIG.heroes_team
 
 	-- Портал в точке выхода и в точке входа, видимые врагам на время подготовки.
@@ -180,10 +179,12 @@ function bex_gm_rift:OnSpellStart()
 	pcall(function() MinimapEvent(enemy_team, caster, exit_pos.x, exit_pos.y,
 		DOTA_MINIMAP_EVENT_TEAMMATE_TELEPORTING, time) end) -- [проверить] имя константы/сигнатура
 
-	caster:AddNewModifier(caster, self, "modifier_bex_gm_rift_channel", { duration = time + 0.5 })
+	caster:Stop()
+	caster:AddNewModifier(caster, self, "modifier_bex_gm_rift_channel", { duration = time })
 end
 
-function bex_gm_rift:OnChannelFinish(interrupted)
+-- Вызывает модификатор подготовки, когда она кончилась (interrupted = прервана).
+function bex_gm_rift:Finish(interrupted)
 	if not IsServer() then return end
 	local caster = self:GetCaster()
 
@@ -192,7 +193,6 @@ function bex_gm_rift:OnChannelFinish(interrupted)
 		ParticleManager:ReleaseParticleIndex(p)
 	end
 	self._particles = nil
-	caster:RemoveModifierByName("modifier_bex_gm_rift_channel")
 
 	local target = self._target
 	self._target = nil

@@ -1,4 +1,4 @@
-﻿-- Отладочный фрагмент для консольной команды bex_luafile [N] (только в Tools).
+-- Отладочный фрагмент для консольной команды bex_luafile [N] (только в Tools).
 -- 9 подготовка (уровень 18, способности, манекены), 1 список способностей и чисел,
 -- 2 модификаторы врагов рядом, 3 каст Q в точку перед Бекс, 4 каст W на трон Dire, 5 вражеский герой рядом.
 local function P(...) print("[SNIP]", ...) end
@@ -77,6 +77,56 @@ elseif T >= 10 and T <= 13 then
 	local names = {}
 	for _, m in ipairs(bex:FindAllModifiers()) do names[#names + 1] = m:GetName() end
 	P("bex mods", table.concat(names, " "), "mass", BexMass:Get(), "model", bex:GetModelName())
+elseif T >= 20 and T <= 26 then
+	local pid = bex:GetPlayerOwnerID()
+	local function tower(name)
+		for _, tw in pairs(Entities:FindAllByClassname("npc_dota_tower")) do
+			if tw:GetUnitName() == name and tw:IsAlive() then return tw end
+		end
+	end
+	local function heroes()
+		local out = {}
+		for _, h in ipairs(HeroList:GetAllHeroes()) do
+			if h:GetTeamNumber() == DOTA_TEAM_GOODGUYS then out[#out + 1] = h end
+		end
+		return out
+	end
+	if T == 20 then
+		for i = 1, 5 do BexArmy:SpawnHorror(o + RandomVector(250), "army", bex) end
+		P("army", BexArmy:Count(), "cap", BexArmy:GetCap())
+	elseif T == 21 then
+		local a = ab("bex_gm_rally"); a:EndCooldown()
+		BEX_RALLY_T = o + f * 1200; bex:CastAbilityOnPosition(BEX_RALLY_T, a, pid)
+		P("rally cast to", o + f * 1200)
+	elseif T == 22 then
+		local n, sum = 0, 0
+		for _, u in ipairs(BexArmy:GetArmy()) do n = n + 1; sum = sum + (u:GetAbsOrigin() - BEX_RALLY_T):Length2D() end
+		P("army", n, "avg dist to rally point", n > 0 and sum / n or -1, "bex pos", o)
+	elseif T == 23 then
+		local a = ab("bex_gm_rift"); a:EndCooldown(); bex:SetMana(bex:GetMaxMana())
+		local tw = tower("npc_dota_badguys_tower1_mid")
+		P("rift to", tostring(tw), tw and (tw:GetAbsOrigin() - o):Length2D(), "lvl", a:GetLevel(), "act", tostring(a:IsActivated()))
+		if tw then bex:CastAbilityOnPosition(tw:GetAbsOrigin(), a, pid) end
+	elseif T == 24 then
+		local tw = tower("npc_dota_badguys_tower1_mid")
+		P("bex dist to T1 mid", tw and (tw:GetAbsOrigin() - o):Length2D(), "chan", tostring(ab("bex_gm_rift"):IsChanneling()), "cd", ab("bex_gm_rift"):GetCooldownTimeRemaining(), "chmod", tostring(bex:HasModifier("modifier_bex_gm_rift_channel")), "vuln", tostring(bex:HasModifier("modifier_bex_gm_rift_vuln")), "pos", o, "alive", tostring(bex:IsAlive()))
+	elseif T == 25 then
+		-- тестовых героев к башне T1 mid Dire: должны сработать щупальца башни
+		local tw = tower("npc_dota_badguys_tower1_mid")
+		for i, h in ipairs(heroes()) do
+			if not h:IsAlive() then h:RespawnHero(false, false) end
+			h:RemoveModifierByName("modifier_fountain_invulnerability")
+			FindClearSpaceForUnit(h, tw:GetAbsOrigin() + Vector(-350 + i * 60, -350, 0), true)
+			h:SetHealth(h:GetMaxHealth())
+		end
+		P("heroes at tower", #heroes())
+	elseif T == 26 then
+		for _, h in ipairs(heroes()) do
+			local names = {}
+			for _, m in ipairs(h:FindAllModifiers()) do names[#names + 1] = m:GetName() end
+			P(h:GetUnitName(), "alive", tostring(h:IsAlive()), "mad", BexMadness:Get(h), table.concat(names, " "))
+		end
+	end
 elseif T == 8 then
 	-- перенести уже созданных тестовых героев к Бекс
 	local i = 0

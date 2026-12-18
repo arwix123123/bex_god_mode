@@ -12,12 +12,11 @@
 		"BaseClass"				"ability_lua"
 		"ScriptFile"			"abilities/bex_gm_rift"
 		"AbilityTextureName"	"bex_gm_rift"	// своя иконка: game/resource/flash3/images/spellicons/bex_gm_rift.png
-		"AbilityBehavior"		"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_CHANNELED | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING"
+		"AbilityBehavior"		"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING"
 		"AbilityCastRange"		"99999"
 		"AbilityCastPoint"		"0.0"
 		"AbilityManaCost"		"100"
 		// КД и время подготовки задаёт Lua (rift_cd по уровням Бекс, rift_channel_*).
-		"AbilityChannelTime"	"3.0"	// для полосы подготовки в интерфейсе; реальное время — GetChannelTime
 		"MaxLevel"				"1"
 	}
 

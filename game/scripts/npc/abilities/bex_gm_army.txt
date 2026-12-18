@@ -13,6 +13,5 @@
 		"AbilityManaCost"		"0"
 		"AbilityCooldown"		"20"	// игнорируется: GetCooldown берёт BEX_CONFIG.rally_cd
 		"MaxLevel"				"1"
-		"AbilitySound"			"Hero_Warlock.ShadowWordCastGood"	// [проверить] заглушка
 	}
 }
