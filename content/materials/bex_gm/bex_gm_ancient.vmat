@@ -1,0 +1,7 @@
+// Материал здания Бекс (модель из Tripo по концепту art/concepts/tower.png)
+Layer0
+{
+	shader "global_lit_simple.vfx"
+
+	TextureColor "materials/bex_gm/bex_gm_ancient_color.png"
+}

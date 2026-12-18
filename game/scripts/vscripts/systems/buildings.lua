@@ -6,10 +6,10 @@ BexBuildings = BexBuildings or {}
 
 BexBuildings.MODELS = {
 	tower = "models/bex_gm/bex_gm_tower.vmdl",
-	-- fort = "models/bex_gm/bex_gm_ancient.vmdl",
-	-- barracks = "models/bex_gm/bex_gm_barracks.vmdl",
+	fort = "models/bex_gm/bex_gm_ancient.vmdl",
+	barracks = "models/bex_gm/bex_gm_barracks.vmdl",
 }
-BexBuildings.SCALE = { tower = 0.75, fort = 1.0, barracks = 1.0 }
+BexBuildings.SCALE = { tower = 0.75, fort = 0.75, barracks = 0.55 }
 
 function BexBuildings.Precache(context)
 	for _, path in pairs(BexBuildings.MODELS) do

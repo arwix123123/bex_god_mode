@@ -169,6 +169,23 @@ elseif T == 42 then
 
 		end
 	end
+elseif T == 43 or T == 44 or T == 45 then
+	-- камера на трон (43) / казармы мида (44) / башню T1 mid (45), день
+	GameRules:SetTimeOfDay(0.5)
+	local target
+	if T == 43 then target = Entities:FindByName(nil, "dota_badguys_fort") else
+		for _, cls in ipairs({"npc_dota_barracks", "npc_dota_tower"}) do
+			for _, b in pairs(Entities:FindAllByClassname(cls)) do
+				local n = b:GetUnitName()
+				if (T == 44 and n == "npc_dota_badguys_melee_rax_mid") or (T == 45 and n == "npc_dota_badguys_tower1_mid") then target = b end
+			end
+		end
+	end
+	if target then
+		FindClearSpaceForUnit(bex, target:GetAbsOrigin() + Vector(-380, -380, 0), true)
+		PlayerResource:SetCameraTarget(bex:GetPlayerOwnerID(), bex)
+		P("at", target:GetUnitName(), "scale", target:GetModelScale(), "prop", tostring(target._bexProp))
+	end
 elseif T == 8 then
 	-- перенести уже созданных тестовых героев к Бекс
 	local i = 0
