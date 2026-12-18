@@ -151,7 +151,8 @@ function BexGameMode:RegisterCommands()
 
 	-- Отладка: выполнить scripts/vscripts/dev_snippet.lua (перечитывается при каждом вызове).
 	-- Консоль ломает кавычки в аргументах, поэтому код — в файле, а не в команде.
-	Convars:RegisterCommand("bex_luafile", function()
+	Convars:RegisterCommand("bex_luafile", function(_, n)
+		BEX_SNIP_ARG = tonumber(n)
 		package.loaded["dev_snippet"] = nil
 		local ok, err = pcall(require, "dev_snippet")
 		if not ok then BexUtil.Log("dev_snippet ошибка:", tostring(err)) end

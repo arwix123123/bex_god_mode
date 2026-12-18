@@ -14,6 +14,7 @@ function modifier_bex_gm_grasp_pull:OnCreated(kv)
 	self.stop_range = kv.stop_range
 	local parent, caster = self:GetParent(), self:GetCaster()
 	if not self:ApplyHorizontalMotionController() then self:Destroy() return end
+	EmitSoundOn("Hero_Bex.EldritchGrasp.Pull", parent)
 	ApplyDamage({victim = parent, attacker = caster, damage = kv.damage,
 		damage_type = DAMAGE_TYPE_MAGICAL, ability = self:GetAbility()})
 	if BexMadness then BexMadness:Add(parent, kv.madness, caster) end

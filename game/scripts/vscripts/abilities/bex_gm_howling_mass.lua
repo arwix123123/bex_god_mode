@@ -20,6 +20,6 @@ end
 function bex_gm_howling_mass:OnSpellStart()
 	if not IsServer() then return end
 	local caster = self:GetCaster()
-	caster:EmitSound("Hero_Lycan.Shapeshift.Cast") -- [проверить] звук из закомментированной строки родного KV
+	caster:EmitSound("Hero_Bex.HowlingMass.Cast")
 	caster:AddNewModifier(caster, self, "modifier_bex_gm_howling_mass", { duration = self:GetDuration() })
 end

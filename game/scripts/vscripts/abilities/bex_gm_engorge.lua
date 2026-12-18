@@ -41,7 +41,10 @@ function bex_gm_engorge:OnSpellStart()
 
 	caster:AddNewModifier(caster, self, "modifier_bex_gm_engorge",
 		{ duration = self:GetSpecialValueFor("engorge_duration") })
-	caster:EmitSound("Hero_Bex.Engorge") -- [проверить] имя звукового события
+	caster:EmitSound("Hero_Bex.Engorge.Cast")
+	local fx = ParticleManager:CreateParticle("particles/units/heroes/hero_bex/bex_engorge_cast.vpcf", PATTACH_ABSORIGIN_FOLLOW, caster)
+	ParticleManager:SetParticleControl(fx, 2, Vector(radius, radius, radius))
+	ParticleManager:ReleaseParticleIndex(fx)
 
 	local units = FindUnitsInRadius(caster:GetTeamNumber(), pos, nil, radius,
 		DOTA_UNIT_TARGET_TEAM_ENEMY, DOTA_UNIT_TARGET_HERO + DOTA_UNIT_TARGET_BASIC,

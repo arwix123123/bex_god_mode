@@ -20,6 +20,7 @@ function modifier_bex_gm_howling_mass:DeclareFunctions()
 		-- MODIFIER_PROPERTY_SLOW_RESISTANCE в текущей Доте нет (проверено 10.12.2026): есть _STACKING и _UNIQUE.
 		MODIFIER_PROPERTY_SLOW_RESISTANCE_UNIQUE,
 		MODIFIER_PROPERTY_TOTAL_CONSTANT_BLOCK,
+		MODIFIER_PROPERTY_MODEL_CHANGE,
 	}
 end
 
@@ -45,12 +46,26 @@ function modifier_bex_gm_howling_mass:OnCreated()
 		caster:SwapAbilities("bex_gm_howling_mass", "bex_gm_engorge", false, true)
 		self.swapped = true
 	end
+	caster:EmitSound("Hero_Bex.HowlingMass.Loop")
+	local D = "particles/units/heroes/hero_bex/"
+	local cast = ParticleManager:CreateParticle(D .. "bex_rollingmass_cast.vpcf", PATTACH_ABSORIGIN_FOLLOW, caster)
+	ParticleManager:ReleaseParticleIndex(cast)
+	-- Аура урона: CP2 радиус.
+	local aura = ParticleManager:CreateParticle(D .. "bex_howling_mass_aura.vpcf", PATTACH_ABSORIGIN_FOLLOW, caster)
+	ParticleManager:SetParticleControl(aura, 2, Vector(self.radius, self.radius, self.radius))
+	self:AddParticle(aura, false, false, -1, false, false)
 	self:StartIntervalThink(self.tick)
 end
 
 function modifier_bex_gm_howling_mass:OnDestroy()
 	if not IsServer() then return end
 	local caster = self:GetParent()
+	if IsValidEntity(caster) then
+		caster:StopSound("Hero_Bex.HowlingMass.Loop")
+		caster:EmitSound("Hero_Bex.HowlingMass.End")
+		local pop = ParticleManager:CreateParticle("particles/units/heroes/hero_bex/bex_rollingmass_destroy.vpcf", PATTACH_ABSORIGIN_FOLLOW, caster)
+		ParticleManager:ReleaseParticleIndex(pop)
+	end
 	if self.swapped and IsValidEntity(caster) then
 		caster:SwapAbilities("bex_gm_engorge", "bex_gm_howling_mass", false, true)
 	end
@@ -76,6 +91,11 @@ function modifier_bex_gm_howling_mass:OnIntervalThink()
 			BexMadness:Add(unit, self.madness_ps * self.tick, caster)
 		end
 	end
+end
+
+-- Родная модель шара.
+function modifier_bex_gm_howling_mass:GetModifierModelChange()
+	return "models/heroes/bex/bex_ultimate.vmdl"
 end
 
 function modifier_bex_gm_howling_mass:GetModifierMoveSpeedOverride()

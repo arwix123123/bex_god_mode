@@ -88,15 +88,16 @@ function BexGrasp:Cast(caster, anchor, opts)
 	end
 
 	-- Визуал и звук вокруг якоря.
-	-- [проверить] частица и звук — стандартные, родных путей щупалец в справке нет.
-	local fx = ParticleManager:CreateParticle("particles/units/heroes/hero_warlock/warlock_upheaval.vpcf", PATTACH_ABSORIGIN_FOLLOW, anchor)
-	ParticleManager:SetParticleControl(fx, 1, Vector(radius, 0, 0))
+	-- Родной эффект каста: CP0 якорь, CP1/CP2 радиус.
+	local fx = ParticleManager:CreateParticle("particles/units/heroes/hero_bex/bex_eldritch_grasp_cast.vpcf", PATTACH_ABSORIGIN_FOLLOW, anchor)
+	ParticleManager:SetParticleControl(fx, 1, Vector(radius, radius, radius))
+	ParticleManager:SetParticleControl(fx, 2, Vector(radius, radius, radius))
 	anchor:SetContextThink("bex_gm_grasp_fx" .. fx, function()
 		ParticleManager:DestroyParticle(fx, false)
 		ParticleManager:ReleaseParticleIndex(fx)
 		return nil
 	end, v("duration"))
-	EmitSoundOn("Hero_Warlock.ShadowWordCastGood", anchor)
+	EmitSoundOn("Hero_Bex.EldritchGrasp.Cast", anchor)
 
 	return grasped
 end

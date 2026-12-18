@@ -11,7 +11,7 @@ function modifier_bex_gm_shriek:IsPurgable() return false end
 function modifier_bex_gm_shriek:OnCreated()
 	if not IsServer() then return end
 	self:StartIntervalThink(TICK)
-	EmitSoundOn("Hero_Bex.Pick", self:GetParent()) -- [проверить] подходящего родного звука Вопля в справке нет
+	EmitSoundOn("Hero_Bex.Shriek.Cast", self:GetParent())
 end
 
 function modifier_bex_gm_shriek:OnIntervalThink()
@@ -27,6 +27,19 @@ function modifier_bex_gm_shriek:OnIntervalThink()
 	fwd.z = 0
 	fwd = fwd:Normalized()
 
+	-- Родная волна Вопля: чисто визуальный линейный снаряд (урон считается ниже по конусу).
+	self.wave = (self.wave or 0) + 1
+	if self.wave % 2 == 1 then
+		ProjectileManager:CreateLinearProjectile({
+			Ability = ability, Source = parent,
+			EffectName = "particles/units/heroes/hero_bex/bex_shriek_projectile.vpcf",
+			vSpawnOrigin = origin + Vector(0, 0, 80), vVelocity = fwd * 1800,
+			fDistance = length, fStartRadius = w0, fEndRadius = w1,
+			iUnitTargetTeam = DOTA_UNIT_TARGET_TEAM_NONE, iUnitTargetType = DOTA_UNIT_TARGET_NONE,
+			bDeleteOnHit = false,
+		})
+	end
+
 	local enemies = FindUnitsInRadius(parent:GetTeamNumber(), origin, nil, length + w1,
 		DOTA_UNIT_TARGET_TEAM_ENEMY, DOTA_UNIT_TARGET_HERO + DOTA_UNIT_TARGET_BASIC,
 		DOTA_UNIT_TARGET_FLAG_NONE, FIND_ANY_ORDER, false)
@@ -41,6 +54,11 @@ function modifier_bex_gm_shriek:OnIntervalThink()
 				ApplyDamage({victim = e, attacker = parent, damage = damage,
 					damage_type = DAMAGE_TYPE_MAGICAL, ability = ability})
 				if BexMadness then BexMadness:Add(e, madness, parent) end
+				if self.wave % 2 == 1 then
+					local hit = ParticleManager:CreateParticle("particles/units/heroes/hero_bex/bex_shriek_impact.vpcf", PATTACH_ABSORIGIN_FOLLOW, e)
+					ParticleManager:ReleaseParticleIndex(hit)
+					EmitSoundOn("Hero_Bex.Shriek.Impact", e)
+				end
 			end
 		end
 	end
@@ -48,6 +66,8 @@ end
 
 function modifier_bex_gm_shriek:OnDestroy()
 	if not IsServer() then return end
+	StopSoundOn("Hero_Bex.Shriek.Cast", self:GetParent())
+	EmitSoundOn("Hero_Bex.Shriek.End", self:GetParent())
 	local ability = self:GetAbility()
 	if ability and not ability:IsNull() and ability:GetToggleState() then
 		ability:ToggleAbility() -- [проверить] синхронизация переключателя при сбросе модификатора (смерть, станы)

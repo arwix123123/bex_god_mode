@@ -1,5 +1,6 @@
 -- Q «Космические ужасы»: плевок в область, урон, корень, спавн ужасов.
 bex_gm_cosmic_horrors = class({})
+local BEX_FX = "particles/units/heroes/hero_bex/"
 
 LinkLuaModifier("modifier_bex_gm_rooted", "modifiers/modifier_bex_gm_rooted", LUA_MODIFIER_MOTION_NONE)
 
@@ -21,9 +22,26 @@ function bex_gm_cosmic_horrors:OnSpellStart()
 	end
 	target = GetGroundPosition(target, caster)
 
-	EmitSoundOn("Hero_Snapfire.MortimerBlob.Launch", caster) -- [проверить] звук из закомментированных в справке
+	EmitSoundOn("Hero_Bex.CosmicHorrors.Cast", caster)
 	local travel = self:GetSpecialValueFor("projectile_travel_time")
+	local radius = self:GetSpecialValueFor("impact_radius") * BEX_CONFIG.q_radius_mult
+	-- Родной снаряд: CP0 старт, CP1 цель, CP5.x время полёта, CP6.x сила дуги.
+	local proj = ParticleManager:CreateParticle(BEX_FX .. "bex_cosmic_horrors_projectile.vpcf", PATTACH_CUSTOMORIGIN, nil)
+	ParticleManager:SetParticleControl(proj, 0, origin + Vector(0, 0, 120))
+	ParticleManager:SetParticleControl(proj, 1, target)
+	ParticleManager:SetParticleControl(proj, 5, Vector(travel, 0, 0))
+	ParticleManager:SetParticleControl(proj, 6, Vector(1, 0, 0))
+	-- Метка места падения: CP0 точка, CP1.x радиус.
+	local mark = ParticleManager:CreateParticle(BEX_FX .. "bex_cosmic_horrors_target.vpcf", PATTACH_CUSTOMORIGIN, nil)
+	ParticleManager:SetParticleControl(mark, 0, target)
+	ParticleManager:SetParticleControl(mark, 1, Vector(radius, 0, 0))
+	self._fx = self._fx or {}
+	local my = {proj, mark}
 	caster:SetContextThink("bex_gm_q_" .. GameRules:GetGameTime() .. "_" .. RandomInt(0, 99999), function()
+		for _, p in ipairs(my) do
+			ParticleManager:DestroyParticle(p, false)
+			ParticleManager:ReleaseParticleIndex(p)
+		end
 		if IsValidEntity(caster) and not self:IsNull() then self:Impact(target) end
 		return nil
 	end, travel)
@@ -36,11 +54,13 @@ function bex_gm_cosmic_horrors:Impact(pos)
 	local madness = self:GetSpecialValueFor("impact_madness")
 	local root = self:GetSpecialValueFor("root_duration")
 
-	-- [проверить] частица и звук — стандартные Snapfire, родных путей в справке нет.
-	local fx = ParticleManager:CreateParticle("particles/units/heroes/hero_snapfire/hero_snapfire_ultimate_impact.vpcf", PATTACH_WORLDORIGIN, nil)
-	ParticleManager:SetParticleControl(fx, 3, pos)
+	-- Родной взрыв: CP0 точка, CP2 радиус, CP6.x число брызг-ужасов.
+	local fx = ParticleManager:CreateParticle(BEX_FX .. "bex_cosmic_horrors_impact.vpcf", PATTACH_CUSTOMORIGIN, nil)
+	ParticleManager:SetParticleControl(fx, 0, pos)
+	ParticleManager:SetParticleControl(fx, 2, Vector(radius, radius, radius))
+	ParticleManager:SetParticleControl(fx, 6, Vector(BEX_CONFIG.q_max_paid or 4, 0, 0))
 	ParticleManager:ReleaseParticleIndex(fx)
-	EmitSoundOnLocationWithCaster(pos, "Hero_Snapfire.MortimerBlob.Impact", caster)
+	EmitSoundOnLocationWithCaster(pos, "Hero_Bex.CosmicHorrors.Impact", caster)
 
 	local enemies = FindUnitsInRadius(caster:GetTeamNumber(), pos, nil, radius,
 		DOTA_UNIT_TARGET_TEAM_ENEMY, DOTA_UNIT_TARGET_HERO + DOTA_UNIT_TARGET_BASIC,
