@@ -127,6 +127,23 @@ elseif T >= 20 and T <= 26 then
 			P(h:GetUnitName(), "alive", tostring(h:IsAlive()), "mad", BexMadness:Get(h), table.concat(names, " "))
 		end
 	end
+elseif T == 30 or T == 31 then
+	-- 30: выставить родные модели щупалец в ряд перед Бекс; 31: убрать
+	BEX_SNIP_PROPS = BEX_SNIP_PROPS or {}
+	for _, e in ipairs(BEX_SNIP_PROPS) do if IsValidEntity(e) then e:RemoveSelf() end end
+	BEX_SNIP_PROPS = {}
+	if T == 30 then
+		local models = {"bex_tentacle", "bex_tendril_ground", "blob_monster_tentacle", "bex_root_model", "blob_ball", "bex_tendril_ground_pieces"}
+		local side = Vector(-f.y, f.x, 0)
+		for i, m in ipairs(models) do
+			local pos = GetGroundPosition(o + f * 350 + side * (i - 3.5) * 220, bex)
+			local e = SpawnEntityFromTableSynchronous("prop_dynamic", {
+				model = "models/heroes/bex/" .. m .. ".vmdl", origin = pos, angles = "0 0 0", scales = "1 1 1", solid = 0,
+			})
+			P(i, m, tostring(e), e and e:GetModelName())
+			if e then BEX_SNIP_PROPS[#BEX_SNIP_PROPS + 1] = e end
+		end
+	end
 elseif T == 8 then
 	-- перенести уже созданных тестовых героев к Бекс
 	local i = 0
