@@ -236,6 +236,25 @@ function BexMadness:Tick(unit, dt)
 	end
 end
 
+-- === Связка с родным Безумием Bex ===
+-- Родные Q, W, E, R и ужасы начисляют РОДНОЕ Безумие (модификатор modifier_bex_madness_tracker, стаки = значение).
+-- Проверено 18.12.2026: его можно читать и снимать, но нельзя пополнять извне. Поэтому главная шкала — наша:
+-- каждые 0.1 с переносим накопленное в родном счётчике в нашу шкалу и снимаем его, родной срыв не наступает.
+local NATIVE_TRACKER = "modifier_bex_madness_tracker"
+function BexMadness:SyncNative()
+	local bex = BexUtil.GetBex()
+	for _, hero in ipairs(BexUtil.GetTeamHeroes(BEX_CONFIG.heroes_team)) do
+		if IsValidEntity(hero) then
+			local m = hero:FindModifierByName(NATIVE_TRACKER)
+			if m then
+				local s = m:GetStackCount()
+				m:Destroy()
+				if s > 0 and hero:IsAlive() then self:Add(hero, s, bex) end
+			end
+		end
+	end
+end
+
 -- === Фильтр приказов ===
 -- Во время срыва игрок не управляет героем, кроме Амулета ясности.
 -- Интегратор вызывает это из своего SetExecuteOrderFilter (либо модуль ставит свой, см. Init).
@@ -360,9 +379,16 @@ function BexMadness:Init()
 	if not BexGameMode._orderFilterSet then
 		BexGameMode._orderFilterSet = true
 		GameRules:GetGameModeEntity():SetExecuteOrderFilter(function(_, order)
+			if BexGrasp and BexGrasp.OrderFilter and not BexGrasp:OrderFilter(order) then return false end
 			return BexMadness:OrderFilter(order)
 		end, BexMadness)
 	end
+
+	GameRules:GetGameModeEntity():SetContextThink("bex_gm_madness_native_sync", function()
+		local ok, err = pcall(BexMadness.SyncNative, BexMadness)
+		if not ok then BexUtil.Log("SyncNative ошибка:", tostring(err)) end
+		return 0.1
+	end, 0.1)
 
 	self:RegisterCommands()
 	BexUtil.Log("BexMadness: готово")

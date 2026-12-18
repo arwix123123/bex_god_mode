@@ -1,0 +1,83 @@
+// Изменённые числа РОДНЫХ способностей Bex под режим «Бекс против пятерых».
+// Родные значения — docs/source_npc_dota_hero_bex.txt. Множители взяты из bex_config.lua (q_*, w_*, e_*, r_*)
+// и посчитаны вручную: при смене множителя править здесь.
+"DOTAAbilities"
+{
+	"Version"		"1"
+
+	// Q: радиус x1.5, урон x1.25, 2 ужаса за героя, ужасы живут 25 с
+	"bex_cosmic_horrors"
+	{
+		"AbilityValues"
+		{
+			"impact_radius"
+			{
+				"value"						"412"
+				"affected_by_aoe_increase"	"1"
+			}
+			"impact_damage"				"62 94 125 156"
+			"horrors_per_hero"
+			{
+				"value"		"2"
+			}
+			"horror_lifetime"
+			{
+				"value"		"25"
+			}
+		}
+	}
+
+	// W: радиус x1.25, перезарядка x0.8, Безумие x1.5
+	"bex_eldritch_grasp"
+	{
+		"AbilityValues"
+		{
+			"AbilityCooldown"
+			{
+				"value"		"20.8 17.6 14.4 11.2"
+			}
+			"tentacle_range"
+			{
+				"value"						"531 594 656 719"
+				"affected_by_aoe_increase"	"1"
+			}
+			"latch_range"
+			{
+				"value"						"812 875 937 1000"
+				"affected_by_aoe_increase"	"1"
+			}
+			"madness_per_second"		"6"
+			"pull_madness"				"21"
+		}
+	}
+
+	// E: дальность x1.25, поворот x2
+	"bex_shriek"
+	{
+		"AbilityCastRange"			"1375"
+		"AbilityValues"
+		{
+			"turn_rate"				"140"
+		}
+	}
+
+	// R: длительность x1.25, барьер x2, перезарядка x0.8
+	"bex_howling_mass"
+	{
+		"AbilityValues"
+		{
+			"AbilityCooldown"
+			{
+				"value"		"88 80 72"
+			}
+			"duration"
+			{
+				"value"		"15 16.25 17.5"
+			}
+			"shield_base"
+			{
+				"value"		"1200 2400 3600"
+			}
+		}
+	}
+}

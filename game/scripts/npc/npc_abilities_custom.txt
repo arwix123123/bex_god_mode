@@ -1,5 +1,4 @@
 // Собирает KV способностей модулей (интегратор).
-#base "abilities/bex_gm_basic.txt"
 #base "abilities/bex_gm_ult.txt"
 #base "abilities/bex_gm_army.txt"
 

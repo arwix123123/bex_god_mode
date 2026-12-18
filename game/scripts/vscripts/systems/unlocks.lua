@@ -13,9 +13,7 @@ BexUnlocks.state = BexUnlocks.state or {}   -- name -> true/false (послед�
 function BexUnlocks:BuildDefs()
 	local c = BEX_CONFIG
 	self.defs = {
-		{ name = "bex_gm_howling_mass", kind = "level", need = c.unlock_r_level, title = "Воющая масса",
-		  scale_div = c.unlock_r_level, max = 3, follow = "bex_gm_engorge",
-		  text = "Откроется на " .. c.unlock_r_level .. " уровне" },
+		-- R «Воющая масса» — родная способность: изучается очками умений на 6/12/18, как в обычной Доте.
 		{ name = "bex_gm_rift", kind = "level", need = c.unlock_rift_level, title = "Разлом", max = 1,
 		  text = "Откроется на " .. c.unlock_rift_level .. " уровне" },
 		{ name = "bex_gm_call_of_abyss", kind = "level", need = c.unlock_call_level, title = "Зов Бездны",

@@ -1,29 +1,26 @@
-// Переопределение героя Bex & Bogg под режим (модуль C).
-// Остальные поля героя (модель, характеристики, звуки) остаются родными.
+// Переопределение героя Bex & Bogg под режим.
+// Гибрид (с 18.12.2026): Q, W, E, R, Поглощение и Безумие — РОДНЫЕ способности героя
+// (анимации, эффекты, звуки как в обычной Доте); числа меняются в npc_abilities_override.txt.
+// Наши способности на Lua — только новое: Разлом, Сбор армии, Око, Зов, Шёпот.
 //
-// Раскладка. AbilityLayout 6: видны первые 6 способностей без HIDDEN (клавиши Q W E D F R):
-//   Q Космические ужасы | W Хватка | E Вопль | D Разлом | F Сбор армии | R Воющая масса
-// (интеграция: «Сбор» перенесён в видимый слот F; заглушка «Зов Бездны» — в слот 9 до этапа 2)
-// Слот 7 «Поглощение» скрыт и на время формы R меняется местами с R (SwapAbilities).
-// Слоты 8..9: врождённая «Око», «Сбор» армии (скрытая подкнопка, модуль D).
-// Слоты 10..17 (талантовые) заполнены пустышками: родные таланты ссылались на родные способности.
-// Слот 18: «Шёпот Бездны» (заглушка этапа 2).
-// Проверено 10.12.2026: современный HUD игнорирует AbilityLayout и показывает все не скрытые способности —
-// 8 кнопок (Q W E D F R + Зов + Шёпот). Решение: Шёпот остаётся обычной кнопкой, отдельный Panorama не нужен.
+// Видимые кнопки: Q Космические ужасы | W Хватка | E Вопль | D Разлом | F Сбор армии | R Воющая масса,
+// затем Зов Бездны и Шёпот Бездны (этап 2, закрыты).
+// Слот 7 «Поглощение» скрыт, игра сама ставит его на место R в форме шара.
+// Слоты 10..17 талантовые: пустышки (режим без талантов).
+// Слоты 19..21: служебные родные (остановка Вопля, Безумие, подспособность ужасов).
 "DOTAHeroes"
 {
 	"npc_dota_hero_bex"
 	{
 		"override_hero"		"npc_dota_hero_bex"
-		"AbilityLayout"		"6"
 
-		"Ability1"		"bex_gm_cosmic_horrors"
-		"Ability2"		"bex_gm_eldritch_grasp"
-		"Ability3"		"bex_gm_shriek"
+		"Ability1"		"bex_cosmic_horrors"
+		"Ability2"		"bex_eldritch_grasp"
+		"Ability3"		"bex_shriek"
 		"Ability4"		"bex_gm_rift"
 		"Ability5"		"bex_gm_rally"
-		"Ability6"		"bex_gm_howling_mass"
-		"Ability7"		"bex_gm_engorge"
+		"Ability6"		"bex_howling_mass"
+		"Ability7"		"bex_engorge"
 		"Ability8"		"bex_gm_eye_of_shuggoth"
 		"Ability9"		"bex_gm_call_of_abyss"
 
@@ -37,14 +34,8 @@
 		"Ability17"		"generic_hidden"
 
 		"Ability18"		"bex_gm_whisper"
-
-		// Родные AbilityDraftAbilities указывали на старые способности.
-		"AbilityDraftAbilities"
-		{
-			"Ability1"		"bex_gm_cosmic_horrors"
-			"Ability2"		"bex_gm_eldritch_grasp"
-			"Ability3"		"bex_gm_shriek"
-			"Ability4"		"bex_gm_howling_mass"
-		}
+		"Ability19"		"bex_shriek_stop"
+		"Ability20"		"bex_madness"
+		"Ability21"		"bex_cosmic_horrors_unit"
 	}
 }

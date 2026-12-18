@@ -39,6 +39,26 @@ function BexGrasp:Init()
 	end, "Тест: хватка вокруг моего героя", FCVAR_CHEAT)
 end
 
+-- Глобальный каст родного W на СВОЁ ЗДАНИЕ: родная дальность 700, для зданий снимаем ограничение.
+-- Приказ «каст на цель» по своему зданию дальше дальности исполняем сразу (у W нет замаха), без подхода.
+-- Возвращает false, если приказ обработан здесь и движку его выполнять не надо.
+function BexGrasp:OrderFilter(order)
+	if order.order_type ~= DOTA_UNIT_ORDER_CAST_TARGET then return true end
+	local ability = order.entindex_ability and order.entindex_ability > 0 and EntIndexToHScript(order.entindex_ability)
+	if not ability or ability:GetAbilityName() ~= "bex_eldritch_grasp" then return true end
+	local target = order.entindex_target and EntIndexToHScript(order.entindex_target)
+	local caster = ability:GetCaster()
+	if not target or not IsValidEntity(target) or not target:IsBuilding() then return true end
+	if target:GetTeamNumber() ~= caster:GetTeamNumber() then return true end
+	local dist = (target:GetAbsOrigin() - caster:GetAbsOrigin()):Length2D()
+	if dist <= ability:GetCastRange(caster:GetAbsOrigin(), target) then return true end
+	if not ability:IsFullyCastable() or caster:IsStunned() or caster:IsSilenced() or caster:IsHexed() then return false end
+	caster:SetCursorCastTarget(target)
+	ability:OnSpellStart()
+	ability:UseResources(true, false, false, true)
+	return false
+end
+
 -- opts: radius (радиус захвата; по умолчанию latch_range x w_radius_mult), damage_pct (доп. множитель урона, 1),
 -- madness_mult (по умолчанию w_madness_mult), power (0..1, множитель урона и безумия, 1),
 -- targets (готовый список целей), max_targets, level (уровень значений, по умолчанию уровень W у caster или 1),
@@ -47,7 +67,7 @@ function BexGrasp:Cast(caster, anchor, opts)
 	opts = opts or {}
 	if not caster or not anchor or not IsValidEntity(caster) or not IsValidEntity(anchor) then return {} end
 
-	local W = caster.FindAbilityByName and caster:FindAbilityByName("bex_gm_eldritch_grasp") or nil
+	local W = caster.FindAbilityByName and caster:FindAbilityByName("bex_eldritch_grasp") or nil
 	local level = opts.level or (W and math.max(W:GetLevel(), 1)) or 1
 	local vals = opts.values or {}
 	local function v(key) return pick(vals[key] ~= nil and vals[key] or self.NATIVE[key], level) end

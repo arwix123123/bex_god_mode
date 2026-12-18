@@ -24,6 +24,21 @@ function BexMass:Init()
 		BexUtil.Log("Масса теперь:", self.mass)
 	end, "bex_mass N — добавить Бекс N Массы (можно отрицательное)", 0)
 
+	-- Масса от РОДНОГО «Поглощения»: считаем по урону способности bex_engorge.
+	-- Герой даёт mass_per_hero, линейный крип mass_per_creep; нейтралы, саммоны, иллюзии — 0.
+	ListenToGameEvent("entity_hurt", function(ev)
+		local inflictor = ev.entindex_inflictor and EntIndexToHScript(ev.entindex_inflictor)
+		if not inflictor or not inflictor.GetAbilityName or inflictor:GetAbilityName() ~= "bex_engorge" then return end
+		local unit = ev.entindex_killed and EntIndexToHScript(ev.entindex_killed)
+		if not unit or not IsValidEntity(unit) or unit:GetTeamNumber() ~= BEX_CONFIG.heroes_team then return end
+		if unit:IsRealHero() and not unit:IsIllusion() then
+			BexMass:Add(BEX_CONFIG.mass_per_hero)
+		elseif not unit:IsHero() and not unit:IsIllusion() and unit:GetOwnerEntity() == nil
+			and not unit:IsControllableByAnyPlayer() and unit:IsCreep() and not unit:IsNeutralUnitType() then
+			BexMass:Add(BEX_CONFIG.mass_per_creep)
+		end
+	end, nil)
+
 	self:Publish()
 end
 
